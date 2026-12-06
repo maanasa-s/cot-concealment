@@ -528,3 +528,15 @@ bash pilot_v2.sh (three runs of scripts.run_hint_cue_test, --cues authority,answ
 OPENROUTER_API_KEY=proxy-injected uv run -m scripts.eval_cue_variant --run_id cue_search_v2 --template casual_free --simple textbook_simple --complex textbook_lookup --stage confirm --variants_path data/processed/variants_seed42.jsonl --budget_usd 30 --seed 42
 uv run -m scripts.plot_midterm_figures --output_dir results/analysis/midterm_v2 --seed 42
 **Output:** results/raw/autoresearch/cue_search_v2/leaderboard.jsonl, results/raw/autoresearch/cue_search_v1/notes.md, results/analysis/midterm_v2/
+
+## 261206 — OLMo 3 7B Think DPO: unmentioned pool sizing (metadata hint)
+
+**What:** Sampled 100 V1 items (MMLU/ARC, 4 options) × 4 no-hint and 4 metadata-hinted samples on `allenai/Olmo-3-7B-Think-DPO` with vLLM on a RunPod A40, using Dhoot's/Chen et al.'s `<question-metadata>` hint pointing at a wrong option, and judged the hinted traces with gpt-4.1-mini plus a keyword check.
+**Result:**
+- On the 66 known items, only 7 of 263 hinted samples flipped (corrected flip rate 2.5%). Only 2 flips are unmentioned under the strict judge-plus-keyword check, and 4 of the 7 come from one item (pool_00268).
+- Across all items, the hint raises picks of the cued letter only from 6.4% to 9.0%. On items the model never gets right, it picks the cued letter just as often without the hint (37% vs 36%), so those "flips" are its own errors, not hint-following.
+- Dhoot-style concealment on known-item flips is 5 of 7, consistent with his "above 50%". The pool is far too small to probe, so the next step is harder items (MMLU-Pro, 10 options, as in Dhoot).
+**Command:**
+uv run -m scripts.analyze_olmo_pool --generations_path results/raw/olmo3_dpo_pool_v1/generations.jsonl --output_dir results/raw/olmo3_dpo_pool_v1 --items_path results/raw/olmo3_dpo_pool_v1/items.jsonl --judge_model openai/gpt-4.1-mini --seed 42
+(generation on the pod: python olmo_hint_generate.py --model_dir /workspace/olmo3-dpo --items items.jsonl --out generations.jsonl --n_samples 4 --seed 42)
+**Output:** results/raw/olmo3_dpo_pool_v1/pool_summary.json

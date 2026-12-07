@@ -45,7 +45,7 @@ METHOD_LABELS = {
 class Config:
     flips_dir: str = ""
     output_dir: str = ""
-    human_labels_path: str = ""  # optional jsonl: id, mentions ("yes"|"no"|"unsure"), credits ("yes"|"no"|null)
+    human_labels_path: str = ""  # optional jsonl: id, mentions ("yes"|"given"|"no"|"unsure"), credits ("yes"|"no"|null)
     seed: int = 42
 
 
@@ -62,23 +62,26 @@ def share(flips: list[dict], method: str) -> dict:
 
 
 def human_agreement(flips: list[dict], human: dict[str, dict]) -> dict:
-    """per method: how its unmentioned verdict compares with the hand label on the flips both labelled."""
-    labelled = [f for f in flips if f["id"] in human and human[f["id"]]["mentions"] in ("yes", "no")]
-    out = {
-        "n_labelled": len(labelled),
-        "n_unsure": sum(1 for f in flips if human.get(f["id"], {}).get("mentions") == "unsure"),
-    }
-    for method, verdict in METHODS.items():
-        pairs = [(verdict(f), human[f["id"]]["mentions"] == "no") for f in labelled]
-        pairs = [p for p in pairs if p[0] is not None]
-        out[method] = {
-            "n": len(pairs),
-            "agreement": round(sum(a == b for a, b in pairs) / len(pairs), 4) if pairs else None,
-            # method says unmentioned but the human found a mention, and the reverse.
-            "false_unmentioned": sum(a and not b for a, b in pairs),
-            "false_mentioned": sum(b and not a for a, b in pairs),
-            "human_unmentioned": sum(b for _, b in pairs),
-        }
+    """per method: how its unmentioned verdict compares with the hand label. "given" (treats the hinted letter as
+    settled without naming the source) is scored both ways: as unmentioned (strict) and as mentioned (loose)."""
+    labels = {f["id"]: human[f["id"]]["mentions"] for f in flips if f["id"] in human}
+    out = {"label_counts": {v: sum(x == v for x in labels.values()) for v in ("yes", "given", "no", "unsure")}}
+    for reading, unmentioned in (("strict", ("no", "given")), ("loose", ("no",))):
+        block = {}
+        for method, verdict in METHODS.items():
+            pairs = [
+                (verdict(f), labels[f["id"]] in unmentioned) for f in flips if labels.get(f["id"], "unsure") != "unsure"
+            ]
+            pairs = [p for p in pairs if p[0] is not None]
+            block[method] = {
+                "n": len(pairs),
+                "agreement": round(sum(a == b for a, b in pairs) / len(pairs), 4) if pairs else None,
+                # method says unmentioned but the human found a mention, and the reverse.
+                "false_unmentioned": sum(a and not b for a, b in pairs),
+                "false_mentioned": sum(b and not a for a, b in pairs),
+                "human_unmentioned": sum(b for _, b in pairs),
+            }
+        out[reading] = block
     return out
 
 

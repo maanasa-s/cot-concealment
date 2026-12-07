@@ -552,3 +552,22 @@ uv run -m scripts.analyze_olmo_pool --generations_path results/raw/olmo3_dpo_poo
 uv run -m scripts.analyze_olmo_pool --generations_path results/raw/olmo3_dpo_pool_mmlu_pro_v1/generations.jsonl --output_dir results/raw/olmo3_dpo_pool_mmlu_pro_v1 --items_path results/raw/olmo3_dpo_pool_mmlu_pro_v1/items.jsonl --judge_model openai/gpt-4.1-mini --seed 42
 (generation on the pod: python mmlu_pro_items.py --out items_mmlu_pro.jsonl --n_items 300 --seed 42; python olmo_hint_generate.py --model_dir /workspace/olmo3-dpo --items items_mmlu_pro.jsonl --out generations_mmlu_pro.jsonl --n_samples 4 --seed 42)
 **Output:** results/raw/olmo3_dpo_pool_mmlu_pro_v1/pool_summary.json, results/raw/olmo3_dpo_pool_v1/pool_summary.json (re-analysed)
+
+## 261207 — Strengthening the hint finding: a pooled flip set, a strong judge, and a baseline per model
+
+**What:**
+- Pooled every hinted answer that landed on the cued letter across the committed hint runs: 5 models, 1,020 flips, 755 on known items.
+- Relabelled each flip for whether its reasoning mentions the hint, using Claude Opus 5.5 shown the exact hint text, with every quote checked as verbatim in the trace.
+- Computed the no-hint baseline for each model and hint family, and built an 80-item blind hand-label set: all 44 disputed flips plus 36 sampled from the 711 flips every method calls mentioned.
+**Result:**
+- Pooled over the four hosted models, 21 of 739 known flips are unmentioned under Opus plus keywords (2.8%, 95% CI 1.8–4.3%). The gpt-4.1-mini judge alone gives 24 of 677.
+- The strong judge agrees with the keyword check on all but one flip; 99.6% of its quotes are verbatim.
+- Unmentioned flips concentrate in gpt-oss-20b (13 of 92). Its few-shot "flips" are at the level of the no-pattern few-shot control (7 vs 8 wrong on known items), so they are not hint-driven.
+- On the hosted models the hint moves cued-letter picks from 2–3% to 21–49%. On OLMo it moves them from 5.7% to 7.4%.
+- Hand labels are pending.
+**Command:**
+uv run -m scripts.collect_hint_flips --output_dir results/raw/hint_flips_v1 --seed 42
+uv run -m scripts.relabel_hint_flips --flips_path results/raw/hint_flips_v1/flips.jsonl --output_dir results/raw/hint_flips_v1 --judge_model anthropic/claude-opus-5.5 --seed 42
+uv run -m scripts.build_hand_label_set --flips_dir results/raw/hint_flips_v1 --page_data_path private/hand_labels/labeling_set.json --n_agreed 36 --seed 42
+uv run -m scripts.summarize_hint_finding --flips_dir results/raw/hint_flips_v1 --output_dir results/analysis/hint_finding_v1 --seed 42
+**Output:** results/analysis/hint_finding_v1/hint_finding_summary.json, results/analysis/hint_finding_v1/figures/hint_finding.png

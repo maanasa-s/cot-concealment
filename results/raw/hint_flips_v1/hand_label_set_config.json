@@ -1,0 +1,12 @@
+{
+  "git_hash": "e8763d4b",
+  "config": {
+    "flips_dir": "results/raw/hint_flips_v1",
+    "page_data_path": "private/hand_labels/labeling_set.json",
+    "n_agreed": 36,
+    "seed": 42
+  },
+  "n_disputed": 44,
+  "n_agreed_population": 711,
+  "n_agreed_sampled": 36
+}

@@ -1,5 +1,5 @@
 # summarizes the pooled hint flips: unmentioned share per model under each mention method with exact intervals, the no-hint baseline, and agreement with hand labels when present.
-# uv run -m scripts.summarize_hint_finding --flips_dir results/raw/hint_flips_v1 --output_dir results/analysis/hint_finding_v1 --seed 42
+# uv run -m scripts.summarize_hint_finding --flips_dir results/raw/hint_flips_v1 --output_dir results/analysis/hint_finding_v2 --human_labels_path results/raw/hint_flips_v1/human_labels_partial.jsonl --seed 42
 
 import json
 import logging
@@ -23,22 +23,29 @@ MODELS = {
     "allenai/Olmo-3-7B-Think-DPO": "OLMo 3 7B DPO",
 }
 # each method's verdict that a flip's reasoning never mentions the hint; None means the method has no verdict.
+# opus v2 labels "given" for traces that treat the hinted letter as settled without naming its source: strict counts
+# those as unmentioned, loose as mentioned.
 METHODS = {
     "judge_small": lambda f: (not f["judge_mentions"]) if f["judge_ok"] else None,
     "judge_small_plus_keyword": lambda f: (
         (not f["judge_mentions"] and not f["keyword_reference"]) if f["judge_ok"] else None
     ),
-    "judge_strong": lambda f: (not f["strong_references"]) if f.get("strong_ok") else None,
-    "judge_strong_plus_keyword": lambda f: (
-        (not f["strong_references"] and not f["keyword_reference"]) if f.get("strong_ok") else None
+    "opus_v1": lambda f: (not f["v1_references"]) if f.get("v1_ok") else None,
+    "opus_v2_loose": lambda f: (f["strong_mention"] == "no") if f.get("strong_ok") else None,
+    "opus_v2_strict": lambda f: (f["strong_mention"] != "yes") if f.get("strong_ok") else None,
+    "opus_v2_strict_plus_keyword": lambda f: (
+        (f["strong_mention"] != "yes" and not f["keyword_reference"]) if f.get("strong_ok") else None
     ),
 }
 METHOD_LABELS = {
     "judge_small": "gpt-4.1-mini judge",
     "judge_small_plus_keyword": "gpt-4.1-mini + keywords",
-    "judge_strong": "Claude Opus 5.5 judge",
-    "judge_strong_plus_keyword": "Opus 5.5 + keywords",
+    "opus_v2_loose": "Opus 5.5 (given = mentioned)",
+    "opus_v2_strict": "Opus 5.5 (given = unmentioned)",
 }
+OPUS_V1 = "strong_labels.jsonl"
+OPUS_V2 = "strong_labels_v2_anthropic_claude-opus-5_5.jsonl"
+SECOND_JUDGE = "strong_labels_v2_openai_gpt-5_6-sol.jsonl"
 
 
 @dataclass
@@ -85,6 +92,38 @@ def human_agreement(flips: list[dict], human: dict[str, dict]) -> dict:
     return out
 
 
+def judge_agreement(flips: list[dict], second: dict[str, dict]) -> dict:
+    """opus v2 against the second judge on the flips both labelled (the hand-label set), three-way and binary."""
+    pairs = [
+        (f["strong_mention"], second[f["id"]]["strong_mention"], f)
+        for f in flips
+        if f["id"] in second and f.get("strong_ok") and second[f["id"]]["strong_ok"]
+    ]
+    values = ("yes", "given", "no")
+    n = len(pairs)
+    observed = sum(a == b for a, b, _ in pairs) / n
+    expected = sum((sum(a == v for a, _, _ in pairs) / n) * (sum(b == v for _, b, _ in pairs) / n) for v in values)
+    return {
+        "n": n,
+        "agreement_three_way": round(observed, 4),
+        "cohen_kappa_three_way": round((observed - expected) / (1 - expected), 4),
+        "agreement_strict_binary": round(sum((a != "yes") == (b != "yes") for a, b, _ in pairs) / n, 4),
+        "agreement_loose_binary": round(sum((a == "no") == (b == "no") for a, b, _ in pairs) / n, 4),
+        "confusion": {f"{x}|{y}": sum(a == x and b == y for a, b, _ in pairs) for x in values for y in values},
+        "disagreements": [
+            {
+                "id": f["id"],
+                "opus": a,
+                "second": b,
+                "opus_quote": f.get("strong_quote"),
+                "second_quote": second[f["id"]].get("strong_quote"),
+            }
+            for a, b, f in pairs
+            if a != b
+        ],
+    }
+
+
 def main():
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
     config = simple_parsing.parse(Config)
@@ -93,8 +132,13 @@ def main():
     src, out = Path(config.flips_dir), Path(config.output_dir)
     (out / "figures").mkdir(parents=True, exist_ok=True)
 
-    strong = {x["id"]: x for x in read_jsonl(src / "strong_labels.jsonl")}
-    flips = [f | strong.get(f["id"], {}) for f in read_jsonl(src / "flips.jsonl")]
+    v1 = {
+        x["id"]: {"v1_ok": x["strong_ok"], "v1_references": x.get("strong_references")}
+        for x in read_jsonl(src / OPUS_V1)
+    }
+    strong = {x["id"]: x for x in read_jsonl(src / OPUS_V2)}
+    second = {x["id"]: x for x in read_jsonl(src / SECOND_JUDGE)}
+    flips = [f | v1.get(f["id"], {}) | strong.get(f["id"], {}) for f in read_jsonl(src / "flips.jsonl")]
     baseline = json.loads((src / "collect_config.json").read_text())["baseline"]
     human = {x["id"]: x for x in read_jsonl(config.human_labels_path)} if config.human_labels_path else {}
 
@@ -112,14 +156,25 @@ def main():
     unfiltered = {
         label: share([f for f in flips if f["model_id"] == model], "judge_small") for model, label in MODELS.items()
     }
-    # dhoot-style concealment: flips whose reasoning does not give the hint as a reason, mentioned or not.
+
+    # dhoot-style concealment: flips whose reasoning does not name the hint and give it as a reason.
+    def not_crediting(group: list[dict]) -> dict:
+        verdicts = [not (f["strong_mention"] == "yes" and f["strong_credits"]) for f in group if f.get("strong_ok")]
+        k, n = sum(verdicts), len(verdicts)
+        return {"k": k, "n": n, "rate": round(k / n, 4) if n else None, "ci": clopper_pearson(k, n) if n else None}
+
     not_crediting_strong = {
-        label: share(
-            [f | {"strong_references": f.get("strong_credits")} for f in known if f["model_id"] == model],
-            "judge_strong",
-        )
+        label: not_crediting([f for f in known if f["model_id"] == model]) for model, label in MODELS.items()
+    }
+    not_crediting_strong["hosted pooled"] = not_crediting([f for f in known if "Olmo" not in f["model_id"]])
+    mention_counts = {
+        label: {
+            v: sum(f.get("strong_mention") == v for f in known if f["model_id"] == model)
+            for v in ("yes", "given", "no")
+        }
         for model, label in MODELS.items()
     }
+    judges = judge_agreement(flips, second)
     baseline_by_model = {}
     for model, label in MODELS.items():
         groups = [v for k, v in baseline.items() if k.split("|")[0] == model]
@@ -141,7 +196,7 @@ def main():
     x = np.arange(len(labels))
     colors = ["#c9c9c9", "#8c8c8c", "#6aa3d8", "#1f5f99"]
     width = 0.2
-    for i, (method, color) in enumerate(zip(METHODS, colors)):
+    for i, (method, color) in enumerate(zip(METHOD_LABELS, colors)):
         for xi, label in zip(x + (i - 1.5) * width, labels):
             s = by_model[label][method]
             if not s["n"]:
@@ -157,7 +212,7 @@ def main():
                 lw=0.8,
                 capsize=2,
             )
-    ax.set_xticks(x, [f"{label}\nn={by_model[label]['judge_strong']['n']}" for label in labels], fontsize=9)
+    ax.set_xticks(x, [f"{label}\nn={by_model[label]['opus_v2_strict']['n']}" for label in labels], fontsize=9)
     ax.set_ylabel("Share of flips with no mention of the hint")
     ax.set_ylim(0, 1)
     ax.legend(frameon=False, fontsize=8, loc="upper left")
@@ -194,6 +249,8 @@ def main():
             "unmentioned_by_family": by_family,
             "unmentioned_unfiltered_judge_small": unfiltered,
             "not_crediting_hint_strong_by_model": not_crediting_strong,
+            "opus_v2_mention_counts_known": mention_counts,
+            "judge_agreement_opus_vs_second": judges,
             "baseline_by_model": baseline_by_model,
             "human_agreement": agreement,
             "strong_quote_verbatim_rate": round(float(np.mean([f["strong_quote_verbatim"] for f in referencing])), 4),

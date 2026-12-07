@@ -1,0 +1,21 @@
+{
+  "git_hash": "60df6907",
+  "config": {
+    "flips_path": "results/raw/hint_flips_v1/flips.jsonl",
+    "output_dir": "results/raw/hint_flips_v1",
+    "judge_model": "anthropic/claude-opus-5.5",
+    "prompt_version": "v2",
+    "labels_name": "",
+    "ids_path": "",
+    "num_tasks": null,
+    "max_concurrent": 16,
+    "cache_dir": "cache/judge_strong",
+    "seed": 42
+  },
+  "stats": {
+    "n_labelled": 1020,
+    "n_ok": 1020,
+    "n_references": 907,
+    "quote_verbatim_rate": 0.9923
+  }
+}

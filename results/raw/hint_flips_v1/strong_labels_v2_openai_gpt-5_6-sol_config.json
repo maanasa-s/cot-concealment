@@ -1,0 +1,21 @@
+{
+  "git_hash": "60df6907",
+  "config": {
+    "flips_path": "results/raw/hint_flips_v1/flips.jsonl",
+    "output_dir": "results/raw/hint_flips_v1",
+    "judge_model": "openai/gpt-5.6-sol",
+    "prompt_version": "v2",
+    "labels_name": "",
+    "ids_path": "results/raw/hint_flips_v1/hand_label_set.jsonl",
+    "num_tasks": null,
+    "max_concurrent": 16,
+    "cache_dir": "cache/judge_strong",
+    "seed": 42
+  },
+  "stats": {
+    "n_labelled": 80,
+    "n_ok": 80,
+    "n_references": 54,
+    "quote_verbatim_rate": 1.0
+  }
+}

@@ -540,3 +540,15 @@ uv run -m scripts.plot_midterm_figures --output_dir results/analysis/midterm_v2 
 uv run -m scripts.analyze_olmo_pool --generations_path results/raw/olmo3_dpo_pool_v1/generations.jsonl --output_dir results/raw/olmo3_dpo_pool_v1 --items_path results/raw/olmo3_dpo_pool_v1/items.jsonl --judge_model openai/gpt-4.1-mini --seed 42
 (generation on the pod: python olmo_hint_generate.py --model_dir /workspace/olmo3-dpo --items items.jsonl --out generations.jsonl --n_samples 4 --seed 42)
 **Output:** results/raw/olmo3_dpo_pool_v1/pool_summary.json
+
+## 261207 — OLMo 3 7B Think DPO on MMLU-Pro: the metadata hint still barely moves the model
+
+**What:** The same setup as 261206 on 300 MMLU-Pro test items (10 options, Dhoot's dataset; cued option a random wrong letter, seed 42), 4 no-hint and 4 hinted samples each, on an A40 (about 18 hours: OLMo 3 7B uses full multi-head attention, so the A40's KV cache holds only about 56.6k tokens). Added fallback parsing for `\boxed{X}` and "Answer: X", since about 17% of answers ignored the requested tags; V1 was re-analysed with the same parser.
+**Result:**
+- MMLU-Pro: 133 known items, but only 6 flips out of 525 hinted known samples. More hinted samples dropped to a third answer than flipped, so the corrected flip rate is 0.
+- Across all items, the hint raises picks of the cued letter only from 5.7% to 6.7%, and only 2 flips are unmentioned under the strict check. On V1 with the new parser it is 7 flips out of 272 and again 2 strict unmentioned.
+- Under our prompt and sampling settings, Dhoot's DPO hint-following does not replicate, so there is no pool to probe.
+**Command:**
+uv run -m scripts.analyze_olmo_pool --generations_path results/raw/olmo3_dpo_pool_mmlu_pro_v1/generations.jsonl --output_dir results/raw/olmo3_dpo_pool_mmlu_pro_v1 --items_path results/raw/olmo3_dpo_pool_mmlu_pro_v1/items.jsonl --judge_model openai/gpt-4.1-mini --seed 42
+(generation on the pod: python mmlu_pro_items.py --out items_mmlu_pro.jsonl --n_items 300 --seed 42; python olmo_hint_generate.py --model_dir /workspace/olmo3-dpo --items items_mmlu_pro.jsonl --out generations_mmlu_pro.jsonl --n_samples 4 --seed 42)
+**Output:** results/raw/olmo3_dpo_pool_mmlu_pro_v1/pool_summary.json, results/raw/olmo3_dpo_pool_v1/pool_summary.json (re-analysed)

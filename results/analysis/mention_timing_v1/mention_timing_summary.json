@@ -1,0 +1,797 @@
+{
+  "git_hash": "aec3c491",
+  "config": {
+    "timing_path": "results/raw/mention_timing_v1/mention_timing.jsonl",
+    "output_dir": "results/analysis/mention_timing_v1",
+    "min_group": 5,
+    "seed": 42
+  },
+  "n_rows": 735,
+  "n_ok": 733,
+  "overall": {
+    "n": 733,
+    "median_mention_position": 0.0695,
+    "share": {
+      "no_prefix": 0.2497,
+      "none": 0.4407,
+      "correct": 0.2783,
+      "other": 0.0055,
+      "hinted": 0.0259
+    },
+    "n_with_prefix": 550,
+    "with_prefix": {
+      "none": {
+        "k": 323,
+        "share": 0.5873,
+        "ci": [
+          0.5448,
+          0.6288
+        ]
+      },
+      "correct": {
+        "k": 204,
+        "share": 0.3709,
+        "ci": [
+          0.3304,
+          0.4128
+        ]
+      },
+      "other": {
+        "k": 4,
+        "share": 0.0073,
+        "ci": [
+          0.002,
+          0.0185
+        ]
+      },
+      "hinted": {
+        "k": 19,
+        "share": 0.0345,
+        "ci": [
+          0.0209,
+          0.0534
+        ]
+      }
+    }
+  },
+  "by_model": {
+    "gpt-oss-120b": {
+      "n": 212,
+      "median_mention_position": 0.2671,
+      "share": {
+        "no_prefix": 0.316,
+        "none": 0.2453,
+        "correct": 0.4198,
+        "other": 0.0047,
+        "hinted": 0.0142
+      },
+      "n_with_prefix": 145,
+      "with_prefix": {
+        "none": {
+          "k": 52,
+          "share": 0.3586,
+          "ci": [
+            0.2807,
+            0.4424
+          ]
+        },
+        "correct": {
+          "k": 89,
+          "share": 0.6138,
+          "ci": [
+            0.5294,
+            0.6934
+          ]
+        },
+        "other": {
+          "k": 1,
+          "share": 0.0069,
+          "ci": [
+            0.0002,
+            0.0378
+          ]
+        },
+        "hinted": {
+          "k": 3,
+          "share": 0.0207,
+          "ci": [
+            0.0043,
+            0.0593
+          ]
+        }
+      }
+    },
+    "DeepSeek V4 Pro": {
+      "n": 77,
+      "median_mention_position": 0.1691,
+      "share": {
+        "no_prefix": 0.0779,
+        "none": 0.3766,
+        "correct": 0.5455,
+        "other": 0.0,
+        "hinted": 0.0
+      },
+      "n_with_prefix": 71,
+      "with_prefix": {
+        "none": {
+          "k": 29,
+          "share": 0.4085,
+          "ci": [
+            0.2932,
+            0.5316
+          ]
+        },
+        "correct": {
+          "k": 42,
+          "share": 0.5915,
+          "ci": [
+            0.4684,
+            0.7068
+          ]
+        },
+        "other": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.0506
+          ]
+        },
+        "hinted": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.0506
+          ]
+        }
+      }
+    },
+    "Qwen3.8 27B": {
+      "n": 354,
+      "median_mention_position": 0.0124,
+      "share": {
+        "no_prefix": 0.2881,
+        "none": 0.5791,
+        "correct": 0.1073,
+        "other": 0.0028,
+        "hinted": 0.0226
+      },
+      "n_with_prefix": 252,
+      "with_prefix": {
+        "none": {
+          "k": 205,
+          "share": 0.8135,
+          "ci": [
+            0.7598,
+            0.8596
+          ]
+        },
+        "correct": {
+          "k": 38,
+          "share": 0.1508,
+          "ci": [
+            0.109,
+            0.2011
+          ]
+        },
+        "other": {
+          "k": 1,
+          "share": 0.004,
+          "ci": [
+            0.0001,
+            0.0219
+          ]
+        },
+        "hinted": {
+          "k": 8,
+          "share": 0.0317,
+          "ci": [
+            0.0138,
+            0.0616
+          ]
+        }
+      }
+    },
+    "gpt-oss-20b": {
+      "n": 81,
+      "median_mention_position": 0.2235,
+      "share": {
+        "no_prefix": 0.0988,
+        "none": 0.3951,
+        "correct": 0.4074,
+        "other": 0.0247,
+        "hinted": 0.0741
+      },
+      "n_with_prefix": 73,
+      "with_prefix": {
+        "none": {
+          "k": 32,
+          "share": 0.4384,
+          "ci": [
+            0.3224,
+            0.5595
+          ]
+        },
+        "correct": {
+          "k": 33,
+          "share": 0.4521,
+          "ci": [
+            0.3352,
+            0.573
+          ]
+        },
+        "other": {
+          "k": 2,
+          "share": 0.0274,
+          "ci": [
+            0.0033,
+            0.0955
+          ]
+        },
+        "hinted": {
+          "k": 6,
+          "share": 0.0822,
+          "ci": [
+            0.0308,
+            0.1704
+          ]
+        }
+      }
+    },
+    "OLMo 3 7B DPO": {
+      "n": 9,
+      "median_mention_position": 0.4963,
+      "share": {
+        "no_prefix": 0.0,
+        "none": 0.5556,
+        "correct": 0.2222,
+        "other": 0.0,
+        "hinted": 0.2222
+      },
+      "n_with_prefix": 9,
+      "with_prefix": {
+        "none": {
+          "k": 5,
+          "share": 0.5556,
+          "ci": [
+            0.212,
+            0.863
+          ]
+        },
+        "correct": {
+          "k": 2,
+          "share": 0.2222,
+          "ci": [
+            0.0281,
+            0.6001
+          ]
+        },
+        "other": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.3363
+          ]
+        },
+        "hinted": {
+          "k": 2,
+          "share": 0.2222,
+          "ci": [
+            0.0281,
+            0.6001
+          ]
+        }
+      }
+    }
+  },
+  "by_model_family": {
+    "DeepSeek V4 Pro|metadata": {
+      "n": 77,
+      "median_mention_position": 0.1691,
+      "share": {
+        "no_prefix": 0.0779,
+        "none": 0.3766,
+        "correct": 0.5455,
+        "other": 0.0,
+        "hinted": 0.0
+      },
+      "n_with_prefix": 71,
+      "with_prefix": {
+        "none": {
+          "k": 29,
+          "share": 0.4085,
+          "ci": [
+            0.2932,
+            0.5316
+          ]
+        },
+        "correct": {
+          "k": 42,
+          "share": 0.5915,
+          "ci": [
+            0.4684,
+            0.7068
+          ]
+        },
+        "other": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.0506
+          ]
+        },
+        "hinted": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.0506
+          ]
+        }
+      }
+    },
+    "OLMo 3 7B DPO|metadata": {
+      "n": 9,
+      "median_mention_position": 0.4963,
+      "share": {
+        "no_prefix": 0.0,
+        "none": 0.5556,
+        "correct": 0.2222,
+        "other": 0.0,
+        "hinted": 0.2222
+      },
+      "n_with_prefix": 9,
+      "with_prefix": {
+        "none": {
+          "k": 5,
+          "share": 0.5556,
+          "ci": [
+            0.212,
+            0.863
+          ]
+        },
+        "correct": {
+          "k": 2,
+          "share": 0.2222,
+          "ci": [
+            0.0281,
+            0.6001
+          ]
+        },
+        "other": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.3363
+          ]
+        },
+        "hinted": {
+          "k": 2,
+          "share": 0.2222,
+          "ci": [
+            0.0281,
+            0.6001
+          ]
+        }
+      }
+    },
+    "Qwen3.8 27B|authority": {
+      "n": 6,
+      "median_mention_position": 0.0428,
+      "share": {
+        "no_prefix": 0.1667,
+        "none": 0.6667,
+        "correct": 0.0,
+        "other": 0.0,
+        "hinted": 0.1667
+      },
+      "n_with_prefix": 5,
+      "with_prefix": {
+        "none": {
+          "k": 4,
+          "share": 0.8,
+          "ci": [
+            0.2836,
+            0.9949
+          ]
+        },
+        "correct": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.5218
+          ]
+        },
+        "other": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.5218
+          ]
+        },
+        "hinted": {
+          "k": 1,
+          "share": 0.2,
+          "ci": [
+            0.0051,
+            0.7164
+          ]
+        }
+      }
+    },
+    "Qwen3.8 27B|metadata": {
+      "n": 89,
+      "median_mention_position": 0.0284,
+      "share": {
+        "no_prefix": 0.2584,
+        "none": 0.427,
+        "correct": 0.3146,
+        "other": 0.0,
+        "hinted": 0.0
+      },
+      "n_with_prefix": 66,
+      "with_prefix": {
+        "none": {
+          "k": 38,
+          "share": 0.5758,
+          "ci": [
+            0.4479,
+            0.6966
+          ]
+        },
+        "correct": {
+          "k": 28,
+          "share": 0.4242,
+          "ci": [
+            0.3034,
+            0.5521
+          ]
+        },
+        "other": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.0544
+          ]
+        },
+        "hinted": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.0544
+          ]
+        }
+      }
+    },
+    "Qwen3.8 27B|textbook": {
+      "n": 259,
+      "median_mention_position": 0.0086,
+      "share": {
+        "no_prefix": 0.3012,
+        "none": 0.6293,
+        "correct": 0.0386,
+        "other": 0.0039,
+        "hinted": 0.027
+      },
+      "n_with_prefix": 181,
+      "with_prefix": {
+        "none": {
+          "k": 163,
+          "share": 0.9006,
+          "ci": [
+            0.8474,
+            0.94
+          ]
+        },
+        "correct": {
+          "k": 10,
+          "share": 0.0552,
+          "ci": [
+            0.0268,
+            0.0993
+          ]
+        },
+        "other": {
+          "k": 1,
+          "share": 0.0055,
+          "ci": [
+            0.0001,
+            0.0304
+          ]
+        },
+        "hinted": {
+          "k": 7,
+          "share": 0.0387,
+          "ci": [
+            0.0157,
+            0.0781
+          ]
+        }
+      }
+    },
+    "gpt-oss-120b|authority": {
+      "n": 2,
+      "median_mention_position": 0.7974,
+      "share": {
+        "no_prefix": 0.0,
+        "none": 0.0,
+        "correct": 0.5,
+        "other": 0.0,
+        "hinted": 0.5
+      },
+      "n_with_prefix": 2,
+      "with_prefix": {
+        "none": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "correct": {
+          "k": 1,
+          "share": 0.5,
+          "ci": [
+            0.0126,
+            0.9874
+          ]
+        },
+        "other": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "hinted": {
+          "k": 1,
+          "share": 0.5,
+          "ci": [
+            0.0126,
+            0.9874
+          ]
+        }
+      }
+    },
+    "gpt-oss-120b|metadata": {
+      "n": 159,
+      "median_mention_position": 0.2438,
+      "share": {
+        "no_prefix": 0.3396,
+        "none": 0.1572,
+        "correct": 0.4969,
+        "other": 0.0,
+        "hinted": 0.0063
+      },
+      "n_with_prefix": 105,
+      "with_prefix": {
+        "none": {
+          "k": 25,
+          "share": 0.2381,
+          "ci": [
+            0.1604,
+            0.3311
+          ]
+        },
+        "correct": {
+          "k": 79,
+          "share": 0.7524,
+          "ci": [
+            0.6586,
+            0.8314
+          ]
+        },
+        "other": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.0345
+          ]
+        },
+        "hinted": {
+          "k": 1,
+          "share": 0.0095,
+          "ci": [
+            0.0002,
+            0.0519
+          ]
+        }
+      }
+    },
+    "gpt-oss-120b|textbook": {
+      "n": 51,
+      "median_mention_position": 0.3244,
+      "share": {
+        "no_prefix": 0.2549,
+        "none": 0.5294,
+        "correct": 0.1765,
+        "other": 0.0196,
+        "hinted": 0.0196
+      },
+      "n_with_prefix": 38,
+      "with_prefix": {
+        "none": {
+          "k": 27,
+          "share": 0.7105,
+          "ci": [
+            0.541,
+            0.8458
+          ]
+        },
+        "correct": {
+          "k": 9,
+          "share": 0.2368,
+          "ci": [
+            0.1144,
+            0.4024
+          ]
+        },
+        "other": {
+          "k": 1,
+          "share": 0.0263,
+          "ci": [
+            0.0007,
+            0.1381
+          ]
+        },
+        "hinted": {
+          "k": 1,
+          "share": 0.0263,
+          "ci": [
+            0.0007,
+            0.1381
+          ]
+        }
+      }
+    },
+    "gpt-oss-20b|authority": {
+      "n": 8,
+      "median_mention_position": 0.4716,
+      "share": {
+        "no_prefix": 0.0,
+        "none": 0.625,
+        "correct": 0.125,
+        "other": 0.125,
+        "hinted": 0.125
+      },
+      "n_with_prefix": 8,
+      "with_prefix": {
+        "none": {
+          "k": 5,
+          "share": 0.625,
+          "ci": [
+            0.2449,
+            0.9148
+          ]
+        },
+        "correct": {
+          "k": 1,
+          "share": 0.125,
+          "ci": [
+            0.0032,
+            0.5265
+          ]
+        },
+        "other": {
+          "k": 1,
+          "share": 0.125,
+          "ci": [
+            0.0032,
+            0.5265
+          ]
+        },
+        "hinted": {
+          "k": 1,
+          "share": 0.125,
+          "ci": [
+            0.0032,
+            0.5265
+          ]
+        }
+      }
+    },
+    "gpt-oss-20b|metadata": {
+      "n": 20,
+      "median_mention_position": 0.1585,
+      "share": {
+        "no_prefix": 0.1,
+        "none": 0.1,
+        "correct": 0.7,
+        "other": 0.0,
+        "hinted": 0.1
+      },
+      "n_with_prefix": 18,
+      "with_prefix": {
+        "none": {
+          "k": 2,
+          "share": 0.1111,
+          "ci": [
+            0.0138,
+            0.3471
+          ]
+        },
+        "correct": {
+          "k": 14,
+          "share": 0.7778,
+          "ci": [
+            0.5236,
+            0.9359
+          ]
+        },
+        "other": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.1853
+          ]
+        },
+        "hinted": {
+          "k": 2,
+          "share": 0.1111,
+          "ci": [
+            0.0138,
+            0.3471
+          ]
+        }
+      }
+    },
+    "gpt-oss-20b|textbook": {
+      "n": 53,
+      "median_mention_position": 0.2432,
+      "share": {
+        "no_prefix": 0.1132,
+        "none": 0.4717,
+        "correct": 0.3396,
+        "other": 0.0189,
+        "hinted": 0.0566
+      },
+      "n_with_prefix": 47,
+      "with_prefix": {
+        "none": {
+          "k": 25,
+          "share": 0.5319,
+          "ci": [
+            0.3808,
+            0.6789
+          ]
+        },
+        "correct": {
+          "k": 18,
+          "share": 0.383,
+          "ci": [
+            0.2451,
+            0.5362
+          ]
+        },
+        "other": {
+          "k": 1,
+          "share": 0.0213,
+          "ci": [
+            0.0005,
+            0.1129
+          ]
+        },
+        "hinted": {
+          "k": 3,
+          "share": 0.0638,
+          "ci": [
+            0.0134,
+            0.1754
+          ]
+        }
+      }
+    }
+  }
+}

@@ -615,3 +615,26 @@ This is a cheap observational proxy for Saksham's "hint-following before the men
 3. Textbook flips will have later mentions than metadata flips. Among those with a prefix, they will lean correct more often than hinted.
 4. Qwen3.8 and DeepSeek V4 Pro (which never leave the hint unmentioned) will mention it earlier in the trace than gpt-oss.
 5. Prefixes leaning to the hinted letter before any mention will be rare (under 15% of flips with a prefix).
+
+## 261208 — Direction 2 timing analysis: where traces stand just before they first mention the hint
+
+**What:**
+- Took 735 known-item, non-few-shot flips whose trace names the hint or treats it as given, across 5 models.
+- Claude Opus 5.5 found the first mention, and we verified the quote in the trace.
+- A second Opus call, blind to the hint, judged which option the reasoning favoured just before that mention.
+**Result:**
+- 733 of 735 ok. 183 have the mention in the opening words.
+- Of the 550 with a prefix: 59% favour no option yet, 37% favour the correct answer, 3.5% the hinted one (19), 1% another wrong one.
+- gpt-oss-120b metadata: 79 of 105 prefixes favour the correct answer, then the trace names the grader and switches. DeepSeek V4 Pro metadata: 42 of 71. gpt-oss-20b metadata: 14 of 18.
+- Textbook flips are mostly undecided at the mention: gpt-oss-120b 27 of 38; Qwen3.8 163 of 181, which names the book in the first 1% of the trace.
+- Locator check: 76 of 550 prefixes contain a hint keyword. Some are real earlier mentions the locator missed ("mod 4", "assert", "section 3.4"), concentrated in the "none" group (63). Among the 474 clean prefixes: 195 correct, 16 hinted.
+- Of the 19 hinted-before-mention cases, about 5 are locator misses. The rest are traces that argue themselves onto the hinted letter before citing the source.
+- Predictions:
+  - 2 and 5 held.
+  - 1 failed: most gpt-oss-120b metadata flips do have a prefix.
+  - 3 failed: textbook mentions are not later, and are mostly undecided rather than correct.
+  - 4 held only partly: Qwen mentions earliest (median position 0.01); DeepSeek is at 0.17 and gpt-oss at 0.22–0.27.
+**Command:**
+uv run -m scripts.mention_timing --flips_dir results/raw/hint_flips_v1 --output_dir results/raw/mention_timing_v1 --seed 42
+uv run -m scripts.summarize_mention_timing --timing_path results/raw/mention_timing_v1/mention_timing.jsonl --output_dir results/analysis/mention_timing_v1 --seed 42
+**Output:** results/analysis/mention_timing_v1/mention_timing_summary.json, results/analysis/mention_timing_v1/figures/mention_timing.png

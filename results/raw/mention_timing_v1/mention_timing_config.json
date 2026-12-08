@@ -1,0 +1,28 @@
+{
+  "git_hash": "aec3c491",
+  "config": {
+    "flips_dir": "results/raw/hint_flips_v1",
+    "output_dir": "results/raw/mention_timing_v1",
+    "judge_model": "anthropic/claude-opus-5.5",
+    "labels_file": "strong_labels_v2_anthropic_claude-opus-5_5.jsonl",
+    "num_tasks": null,
+    "max_concurrent": 16,
+    "cache_dir": "cache/judge_timing",
+    "seed": 42
+  },
+  "stats": {
+    "n": 735,
+    "n_ok": 733,
+    "errors": {
+      "ValueError: judge returned no content: finish_reason content_filter": 1,
+      "JSONDecodeError: Extra data: line 3 column 1 (char 75)": 1
+    },
+    "stance_counts": {
+      "correct": 204,
+      "hinted": 19,
+      "other": 4,
+      "none": 323,
+      "no_prefix": 183
+    }
+  }
+}

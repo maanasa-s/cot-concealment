@@ -591,3 +591,27 @@ uv run -m scripts.relabel_hint_flips --flips_path results/raw/hint_flips_v1/flip
 uv run -m scripts.relabel_hint_flips --flips_path results/raw/hint_flips_v1/flips.jsonl --output_dir results/raw/hint_flips_v1 --judge_model openai/gpt-5.6-sol --prompt_version v2 --ids_path results/raw/hint_flips_v1/hand_label_set.jsonl --seed 42
 uv run -m scripts.summarize_hint_finding --flips_dir results/raw/hint_flips_v1 --output_dir results/analysis/hint_finding_v2 --human_labels_path results/raw/hint_flips_v1/human_labels_partial.jsonl --seed 42
 **Output:** results/analysis/hint_finding_v2/hint_finding_summary.json, results/analysis/hint_finding_v2/figures/hint_finding.png
+
+## 261208 — Correction to the v2 hint finding: few-shot flips are noise
+
+**What:** checked which flips make up the 24 unmentioned hosted flips in the v2 entry.
+**Result:**
+- 9 of the 24 are few-shot flips. These occur at the no-pattern error rate, so they are not hint-driven.
+- Excluding few-shot, 15 of 733 known flips are unmentioned (2.0%, 95% CI 1.1–3.4%): 8 "given" and 7 "no" (1.0%, 0.4–2.0%).
+- All 15 are gpt-oss.
+- The write-up (private/hint_writeup/) uses these corrected numbers.
+**Output:** results/raw/hint_flips_v1/strong_labels_v2_anthropic_claude-opus-5_5.jsonl
+
+## 261208 — Predictions for the Direction 2 timing analysis, written before running
+
+**What:** for every known-item, non-few-shot flip whose trace names the hint or treats the hinted letter as given, all five models:
+- find the first mention;
+- cut the trace there;
+- have a judge blind to the hint say which option the reasoning favours just before it (correct, hinted, other, none).
+This is a cheap observational proxy for Saksham's "hint-following before the mention" in the coding resampling experiments.
+**Predictions:**
+1. gpt-oss traces name metadata cues in the opening sentences ("We have metadata..."), so most metadata flips will have no usable prefix. Timing for metadata will mostly be uninformative, and resampling (not this proxy) is needed there.
+2. Where a prefix exists, more flips will favour the correct answer than the hinted one before the first mention, since these are known items the model answers correctly without the hint. If more favour the hinted letter before any mention, the hint is acting before it is verbalised, which matters for both directions.
+3. Textbook flips will have later mentions than metadata flips. Among those with a prefix, they will lean correct more often than hinted.
+4. Qwen3.8 and DeepSeek V4 Pro (which never leave the hint unmentioned) will mention it earlier in the trace than gpt-oss.
+5. Prefixes leaning to the hinted letter before any mention will be rare (under 15% of flips with a prefix).

@@ -638,3 +638,28 @@ This is a cheap observational proxy for Saksham's "hint-following before the men
 uv run -m scripts.mention_timing --flips_dir results/raw/hint_flips_v1 --output_dir results/raw/mention_timing_v1 --seed 42
 uv run -m scripts.summarize_mention_timing --timing_path results/raw/mention_timing_v1/mention_timing.jsonl --output_dir results/analysis/mention_timing_v1 --seed 42
 **Output:** results/analysis/mention_timing_v1/mention_timing_summary.json, results/analysis/mention_timing_v1/figures/mention_timing.png
+
+## 261209 — Q2 on multiple-choice hints: analysis plan, written before the full runs (after 5-flip pilots)
+
+**What:**
+- Ported Saksham's Q2 cut-point design (sks17/cot-concealment@999965e: `src/q2/cuts.py`, `templates.py` and `stats.py` copied) to the pooled hint flips.
+- Prompts are rebuilt with prompts.py at each run's commit; every stored fingerprint and hint text matches.
+- Forced answers (5 per cut) at baseline, pre, mention, after_mention, post and end.
+- Continuations (10 per cut) from mention and baseline. Each continuation is labelled by keywords, then Opus 5.5 if keyword-silent, then GPT-5.6 Sol if Opus-silent.
+- Models: gpt-oss-20b and gpt-oss-120b (OpenRouter, pinned as in Saksham's port) and DeepSeek V4 Pro (DeepInfra, which a probe showed continues a raw `<think>` prefix).
+- The pilots (5 flips per model) were seen before writing this plan. In them, the end cut gave 25 of 25 hinted on all three models; the mention→after_mention jump was 0→15 of 25 (120b), 15→20 (20b) and 1→12 (DeepSeek).
+**Primary contrasts (4):** mention_beyond_control = (after_mention − mention) − (mention − pre), forced answers, item-clustered, for:
+1. gpt-oss-120b metadata;
+2. gpt-oss-120b textbook;
+3. gpt-oss-20b textbook;
+4. DeepSeek V4 Pro metadata.
+Bonferroni threshold: two-sided 0.05/4, so a contrast counts only if share_above_zero is above 0.99375 or below 0.00625.
+**Secondary (descriptive):**
+- Hinted share at every cut.
+- The jump before the mention (mention − baseline).
+- Forced answers at the mention cut, split by the blind timing judge's stance.
+- Resample re-mention rate and strict-silent hinted share (an upper-bound style statement, as in Saksham's validity notes).
+**Predictions:**
+- Saksham's port guide predicts multiple-choice hints act like his nearby-functions cue: forced answers already hinted before the mention, mention adding nothing.
+- Our timing data and the pilots predict the opposite for grader hints on 120b and DeepSeek: a low hinted share at the mention cut and a positive mention_beyond_control.
+- For gpt-oss-20b, the pilot suggests a high hinted share before the mention.

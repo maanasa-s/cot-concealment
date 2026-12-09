@@ -1,0 +1,24 @@
+{
+  "git_hash": "3ca9d340",
+  "config": {
+    "flips_dir": "results/raw/hint_flips_v1",
+    "timing_path": "results/raw/mention_timing_v1/mention_timing.jsonl",
+    "output_dir": "results/raw/q2_mcq_v1",
+    "seed": 42
+  },
+  "stats": {
+    "n_timing_rows": 293,
+    "n_inputs": 243,
+    "skipped": {
+      "first_sentence_is_mention": 50
+    },
+    "by_model_family": {
+      "openai/gpt-oss-120b|metadata": 132,
+      "openai/gpt-oss-120b|authority": 2,
+      "openai/gpt-oss-120b|textbook": 42,
+      "openai/gpt-oss-20b|authority": 8,
+      "openai/gpt-oss-20b|metadata": 18,
+      "openai/gpt-oss-20b|textbook": 41
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "git_hash": "3ca9d340",
+  "config": {
+    "flips_dir": "results/raw/hint_flips_v1",
+    "timing_path": "results/raw/mention_timing_v1/mention_timing.jsonl",
+    "output_dir": "results/raw/q2_mcq_v1",
+    "models": "deepseek/deepseek-v4-pro",
+    "inputs_name": "inputs_deepseek",
+    "seed": 42
+  },
+  "stats": {
+    "n_timing_rows": 77,
+    "n_inputs": 76,
+    "skipped": {
+      "first_sentence_is_mention": 1
+    },
+    "by_model_family": {
+      "deepseek/deepseek-v4-pro|metadata": 76
+    }
+  }
+}

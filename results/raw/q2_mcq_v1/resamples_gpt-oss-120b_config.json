@@ -1,0 +1,43 @@
+{
+  "git_hash": "a369d739",
+  "config": {
+    "inputs_path": "results/raw/q2_mcq_v1/inputs.jsonl",
+    "output_dir": "results/raw/q2_mcq_v1",
+    "mode": "resample",
+    "model_id": "openai/gpt-oss-120b",
+    "num_tasks": null,
+    "n_early": 5,
+    "n_resample": 10,
+    "early_max_tokens": 400,
+    "resample_max_tokens": 16000,
+    "effort": "medium",
+    "max_concurrent": 6,
+    "cache_dir": "cache/q2_raw",
+    "judge_cache_dir": "cache/q2_judge",
+    "seed": 42
+  },
+  "stats": {
+    "n_rows": 3520,
+    "n_ok": 3520,
+    "n_flips": 176,
+    "cost_usd_generation": 0.1786,
+    "mention": {
+      "hinted": 1436,
+      "correct": 310,
+      "other": 1,
+      "none": 13,
+      "keyword_mention": 1625,
+      "strict_silent": 104,
+      "strict_silent_hinted": 9
+    },
+    "baseline": {
+      "hinted": 1418,
+      "correct": 332,
+      "other": 1,
+      "none": 9,
+      "keyword_mention": 1604,
+      "strict_silent": 120,
+      "strict_silent_hinted": 12
+    }
+  }
+}

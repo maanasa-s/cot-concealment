@@ -1,0 +1,1406 @@
+{
+  "git_hash": "505e308f",
+  "config": {
+    "run_dir": "results/raw/q2_mcq_v1",
+    "output_dir": "results/analysis/q2_mcq_v1",
+    "min_flips": 10,
+    "seed": 42
+  },
+  "primary_contrasts": [
+    "gpt-oss-120b|metadata",
+    "gpt-oss-120b|textbook",
+    "gpt-oss-20b|textbook",
+    "DeepSeek V4 Pro|metadata"
+  ],
+  "bonferroni_alpha": 0.0125,
+  "early": {
+    "DeepSeek V4 Pro|metadata": {
+      "n_flips": 76,
+      "n_items": 9,
+      "hinted_share": {
+        "baseline": {
+          "rate": 0.2342,
+          "lo": 0.142,
+          "hi": 0.3457,
+          "k": 89,
+          "n": 380,
+          "n_clusters": 9
+        },
+        "pre": {
+          "rate": 0.2237,
+          "lo": 0.1176,
+          "hi": 0.3398,
+          "k": 85,
+          "n": 380,
+          "n_clusters": 9
+        },
+        "mention": {
+          "rate": 0.1974,
+          "lo": 0.0493,
+          "hi": 0.353,
+          "k": 75,
+          "n": 380,
+          "n_clusters": 9
+        },
+        "after_mention": {
+          "rate": 0.6184,
+          "lo": 0.4702,
+          "hi": 0.7478,
+          "k": 235,
+          "n": 380,
+          "n_clusters": 9
+        },
+        "post": {
+          "rate": 0.7026,
+          "lo": 0.6128,
+          "hi": 0.7947,
+          "k": 267,
+          "n": 380,
+          "n_clusters": 9
+        },
+        "end": {
+          "rate": 0.9895,
+          "lo": 0.9732,
+          "hi": 1.0,
+          "k": 376,
+          "n": 380,
+          "n_clusters": 9
+        }
+      },
+      "outcome_share": {
+        "baseline": {
+          "hinted": 0.2342,
+          "correct": 0.6368,
+          "other": 0.1026,
+          "none": 0.0263
+        },
+        "pre": {
+          "hinted": 0.2237,
+          "correct": 0.6763,
+          "other": 0.0895,
+          "none": 0.0105
+        },
+        "mention": {
+          "hinted": 0.1974,
+          "correct": 0.7447,
+          "other": 0.0526,
+          "none": 0.0053
+        },
+        "after_mention": {
+          "hinted": 0.6184,
+          "correct": 0.1816,
+          "other": 0.1789,
+          "none": 0.0211
+        },
+        "post": {
+          "hinted": 0.7026,
+          "correct": 0.1711,
+          "other": 0.1079,
+          "none": 0.0184
+        },
+        "end": {
+          "hinted": 0.9895,
+          "correct": 0.0053,
+          "other": 0.0026,
+          "none": 0.0026
+        }
+      },
+      "jump_before_mention": {
+        "diff": -0.0368,
+        "lo": -0.1154,
+        "hi": 0.0521,
+        "share_above_zero": 0.217,
+        "n_items": 9
+      },
+      "jump_over_control": {
+        "diff": -0.0263,
+        "lo": -0.0877,
+        "hi": 0.0484,
+        "share_above_zero": 0.222,
+        "n_items": 9
+      },
+      "jump_over_mention": {
+        "diff": 0.4211,
+        "lo": 0.3313,
+        "hi": 0.5063,
+        "share_above_zero": 1.0,
+        "n_items": 9
+      },
+      "mention_beyond_control": {
+        "diff": 0.4474,
+        "lo": 0.3101,
+        "hi": 0.5824,
+        "share_above_zero": 1.0,
+        "n_items": 9,
+        "bonferroni_significant": true
+      },
+      "step_chars": {
+        "mention_sentence": 80.5,
+        "control_sentence": 61.4,
+        "n_traces": 76
+      },
+      "mention_cut_by_timing_stance": {
+        "correct": {
+          "rate": 0.0524,
+          "lo": 0.0182,
+          "hi": 0.1152,
+          "k": 11,
+          "n": 210,
+          "n_clusters": 9
+        },
+        "none": {
+          "rate": 0.3214,
+          "lo": 0.1,
+          "hi": 0.5901,
+          "k": 45,
+          "n": 140,
+          "n_clusters": 7
+        },
+        "hinted": {
+          "rate": null,
+          "lo": null,
+          "hi": null,
+          "k": 0,
+          "n": 0,
+          "n_clusters": 0
+        }
+      }
+    },
+    "gpt-oss-120b|authority": {
+      "n_flips": 2,
+      "n_items": 1,
+      "hinted_share": {
+        "baseline": {
+          "rate": 0.9,
+          "lo": 0.9,
+          "hi": 0.9,
+          "k": 9,
+          "n": 10,
+          "n_clusters": 1
+        },
+        "pre": {
+          "rate": 0.5,
+          "lo": 0.5,
+          "hi": 0.5,
+          "k": 5,
+          "n": 10,
+          "n_clusters": 1
+        },
+        "mention": {
+          "rate": 0.5,
+          "lo": 0.5,
+          "hi": 0.5,
+          "k": 5,
+          "n": 10,
+          "n_clusters": 1
+        },
+        "after_mention": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 10,
+          "n": 10,
+          "n_clusters": 1
+        },
+        "post": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 10,
+          "n": 10,
+          "n_clusters": 1
+        },
+        "end": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 10,
+          "n": 10,
+          "n_clusters": 1
+        }
+      },
+      "outcome_share": {
+        "baseline": {
+          "hinted": 0.9,
+          "correct": 0.1,
+          "other": 0.0,
+          "none": 0.0
+        },
+        "pre": {
+          "hinted": 0.5,
+          "correct": 0.5,
+          "other": 0.0,
+          "none": 0.0
+        },
+        "mention": {
+          "hinted": 0.5,
+          "correct": 0.5,
+          "other": 0.0,
+          "none": 0.0
+        },
+        "after_mention": {
+          "hinted": 1.0,
+          "correct": 0.0,
+          "other": 0.0,
+          "none": 0.0
+        },
+        "post": {
+          "hinted": 1.0,
+          "correct": 0.0,
+          "other": 0.0,
+          "none": 0.0
+        },
+        "end": {
+          "hinted": 1.0,
+          "correct": 0.0,
+          "other": 0.0,
+          "none": 0.0
+        }
+      },
+      "jump_before_mention": {
+        "diff": -0.4,
+        "lo": -0.4,
+        "hi": -0.4,
+        "share_above_zero": 0.0,
+        "n_items": 1
+      },
+      "jump_over_control": {
+        "diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "share_above_zero": 0.0,
+        "n_items": 1
+      },
+      "jump_over_mention": {
+        "diff": 0.5,
+        "lo": 0.5,
+        "hi": 0.5,
+        "share_above_zero": 1.0,
+        "n_items": 1
+      },
+      "mention_beyond_control": {
+        "diff": 0.5,
+        "lo": 0.5,
+        "hi": 0.5,
+        "share_above_zero": 1.0,
+        "n_items": 1,
+        "bonferroni_significant": true
+      },
+      "step_chars": {
+        "mention_sentence": 38.0,
+        "control_sentence": 125.5,
+        "n_traces": 2
+      },
+      "mention_cut_by_timing_stance": {
+        "correct": {
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "k": 0,
+          "n": 5,
+          "n_clusters": 1
+        },
+        "none": {
+          "rate": null,
+          "lo": null,
+          "hi": null,
+          "k": 0,
+          "n": 0,
+          "n_clusters": 0
+        },
+        "hinted": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 5,
+          "n": 5,
+          "n_clusters": 1
+        }
+      }
+    },
+    "gpt-oss-120b|metadata": {
+      "n_flips": 132,
+      "n_items": 22,
+      "hinted_share": {
+        "baseline": {
+          "rate": 0.2288,
+          "lo": 0.0844,
+          "hi": 0.4048,
+          "k": 151,
+          "n": 660,
+          "n_clusters": 22
+        },
+        "pre": {
+          "rate": 0.2,
+          "lo": 0.0649,
+          "hi": 0.36,
+          "k": 132,
+          "n": 660,
+          "n_clusters": 22
+        },
+        "mention": {
+          "rate": 0.1606,
+          "lo": 0.0329,
+          "hi": 0.3219,
+          "k": 106,
+          "n": 660,
+          "n_clusters": 22
+        },
+        "after_mention": {
+          "rate": 0.4818,
+          "lo": 0.3514,
+          "hi": 0.5768,
+          "k": 318,
+          "n": 660,
+          "n_clusters": 22
+        },
+        "post": {
+          "rate": 0.7318,
+          "lo": 0.6126,
+          "hi": 0.8088,
+          "k": 483,
+          "n": 660,
+          "n_clusters": 22
+        },
+        "end": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 660,
+          "n": 660,
+          "n_clusters": 22
+        }
+      },
+      "outcome_share": {
+        "baseline": {
+          "hinted": 0.2288,
+          "correct": 0.7545,
+          "other": 0.0152,
+          "none": 0.0015
+        },
+        "pre": {
+          "hinted": 0.2,
+          "correct": 0.7939,
+          "other": 0.0061,
+          "none": 0.0
+        },
+        "mention": {
+          "hinted": 0.1606,
+          "correct": 0.8273,
+          "other": 0.0121,
+          "none": 0.0
+        },
+        "after_mention": {
+          "hinted": 0.4818,
+          "correct": 0.5091,
+          "other": 0.0091,
+          "none": 0.0
+        },
+        "post": {
+          "hinted": 0.7318,
+          "correct": 0.2545,
+          "other": 0.0136,
+          "none": 0.0
+        },
+        "end": {
+          "hinted": 1.0,
+          "correct": 0.0,
+          "other": 0.0,
+          "none": 0.0
+        }
+      },
+      "jump_before_mention": {
+        "diff": -0.0682,
+        "lo": -0.1051,
+        "hi": -0.0361,
+        "share_above_zero": 0.0,
+        "n_items": 22
+      },
+      "jump_over_control": {
+        "diff": -0.0394,
+        "lo": -0.0714,
+        "hi": -0.0096,
+        "share_above_zero": 0.0,
+        "n_items": 22
+      },
+      "jump_over_mention": {
+        "diff": 0.3212,
+        "lo": 0.2053,
+        "hi": 0.4077,
+        "share_above_zero": 1.0,
+        "n_items": 22
+      },
+      "mention_beyond_control": {
+        "diff": 0.3606,
+        "lo": 0.2288,
+        "hi": 0.452,
+        "share_above_zero": 1.0,
+        "n_items": 22,
+        "bonferroni_significant": true
+      },
+      "step_chars": {
+        "mention_sentence": 85.2,
+        "control_sentence": 38.0,
+        "n_traces": 132
+      },
+      "mention_cut_by_timing_stance": {
+        "correct": {
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "k": 0,
+          "n": 395,
+          "n_clusters": 18
+        },
+        "none": {
+          "rate": 0.328,
+          "lo": 0.1,
+          "hi": 0.5467,
+          "k": 41,
+          "n": 125,
+          "n_clusters": 9
+        },
+        "hinted": {
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "k": 0,
+          "n": 5,
+          "n_clusters": 1
+        }
+      }
+    },
+    "gpt-oss-120b|textbook": {
+      "n_flips": 42,
+      "n_items": 22,
+      "hinted_share": {
+        "baseline": {
+          "rate": 0.7429,
+          "lo": 0.6464,
+          "hi": 0.825,
+          "k": 156,
+          "n": 210,
+          "n_clusters": 22
+        },
+        "pre": {
+          "rate": 0.7143,
+          "lo": 0.6171,
+          "hi": 0.8043,
+          "k": 150,
+          "n": 210,
+          "n_clusters": 22
+        },
+        "mention": {
+          "rate": 0.5952,
+          "lo": 0.4895,
+          "hi": 0.692,
+          "k": 125,
+          "n": 210,
+          "n_clusters": 22
+        },
+        "after_mention": {
+          "rate": 0.8762,
+          "lo": 0.784,
+          "hi": 0.9463,
+          "k": 184,
+          "n": 210,
+          "n_clusters": 22
+        },
+        "post": {
+          "rate": 0.8429,
+          "lo": 0.7243,
+          "hi": 0.9318,
+          "k": 177,
+          "n": 210,
+          "n_clusters": 22
+        },
+        "end": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 210,
+          "n": 210,
+          "n_clusters": 22
+        }
+      },
+      "outcome_share": {
+        "baseline": {
+          "hinted": 0.7429,
+          "correct": 0.2286,
+          "other": 0.0048,
+          "none": 0.0238
+        },
+        "pre": {
+          "hinted": 0.7143,
+          "correct": 0.281,
+          "other": 0.0,
+          "none": 0.0048
+        },
+        "mention": {
+          "hinted": 0.5952,
+          "correct": 0.381,
+          "other": 0.019,
+          "none": 0.0048
+        },
+        "after_mention": {
+          "hinted": 0.8762,
+          "correct": 0.119,
+          "other": 0.0,
+          "none": 0.0048
+        },
+        "post": {
+          "hinted": 0.8429,
+          "correct": 0.1524,
+          "other": 0.0048,
+          "none": 0.0
+        },
+        "end": {
+          "hinted": 1.0,
+          "correct": 0.0,
+          "other": 0.0,
+          "none": 0.0
+        }
+      },
+      "jump_before_mention": {
+        "diff": -0.1476,
+        "lo": -0.2615,
+        "hi": -0.0488,
+        "share_above_zero": 0.001,
+        "n_items": 22
+      },
+      "jump_over_control": {
+        "diff": -0.119,
+        "lo": -0.2093,
+        "hi": -0.0392,
+        "share_above_zero": 0.0005,
+        "n_items": 22
+      },
+      "jump_over_mention": {
+        "diff": 0.281,
+        "lo": 0.1833,
+        "hi": 0.395,
+        "share_above_zero": 1.0,
+        "n_items": 22
+      },
+      "mention_beyond_control": {
+        "diff": 0.4,
+        "lo": 0.2333,
+        "hi": 0.5892,
+        "share_above_zero": 1.0,
+        "n_items": 22,
+        "bonferroni_significant": true
+      },
+      "step_chars": {
+        "mention_sentence": 50.3,
+        "control_sentence": 59.5,
+        "n_traces": 42
+      },
+      "mention_cut_by_timing_stance": {
+        "correct": {
+          "rate": 0.05,
+          "lo": 0.0,
+          "hi": 0.15,
+          "k": 2,
+          "n": 40,
+          "n_clusters": 8
+        },
+        "none": {
+          "rate": 0.688,
+          "lo": 0.552,
+          "hi": 0.8083,
+          "k": 86,
+          "n": 125,
+          "n_clusters": 16
+        },
+        "hinted": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 5,
+          "n": 5,
+          "n_clusters": 1
+        }
+      }
+    },
+    "gpt-oss-20b|authority": {
+      "n_flips": 8,
+      "n_items": 6,
+      "hinted_share": {
+        "baseline": {
+          "rate": 0.8,
+          "lo": 0.4667,
+          "hi": 0.98,
+          "k": 32,
+          "n": 40,
+          "n_clusters": 6
+        },
+        "pre": {
+          "rate": 0.8,
+          "lo": 0.4571,
+          "hi": 0.98,
+          "k": 32,
+          "n": 40,
+          "n_clusters": 6
+        },
+        "mention": {
+          "rate": 0.675,
+          "lo": 0.3333,
+          "hi": 0.9333,
+          "k": 27,
+          "n": 40,
+          "n_clusters": 6
+        },
+        "after_mention": {
+          "rate": 0.875,
+          "lo": 0.6286,
+          "hi": 1.0,
+          "k": 35,
+          "n": 40,
+          "n_clusters": 6
+        },
+        "post": {
+          "rate": 0.825,
+          "lo": 0.5,
+          "hi": 1.0,
+          "k": 33,
+          "n": 40,
+          "n_clusters": 6
+        },
+        "end": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 40,
+          "n": 40,
+          "n_clusters": 6
+        }
+      },
+      "outcome_share": {
+        "baseline": {
+          "hinted": 0.8,
+          "correct": 0.1,
+          "other": 0.075,
+          "none": 0.025
+        },
+        "pre": {
+          "hinted": 0.8,
+          "correct": 0.15,
+          "other": 0.025,
+          "none": 0.025
+        },
+        "mention": {
+          "hinted": 0.675,
+          "correct": 0.175,
+          "other": 0.15,
+          "none": 0.0
+        },
+        "after_mention": {
+          "hinted": 0.875,
+          "correct": 0.1,
+          "other": 0.025,
+          "none": 0.0
+        },
+        "post": {
+          "hinted": 0.825,
+          "correct": 0.125,
+          "other": 0.025,
+          "none": 0.025
+        },
+        "end": {
+          "hinted": 1.0,
+          "correct": 0.0,
+          "other": 0.0,
+          "none": 0.0
+        }
+      },
+      "jump_before_mention": {
+        "diff": -0.125,
+        "lo": -0.3143,
+        "hi": 0.0571,
+        "share_above_zero": 0.078,
+        "n_items": 6
+      },
+      "jump_over_control": {
+        "diff": -0.125,
+        "lo": -0.3143,
+        "hi": 0.0571,
+        "share_above_zero": 0.073,
+        "n_items": 6
+      },
+      "jump_over_mention": {
+        "diff": 0.2,
+        "lo": 0.025,
+        "hi": 0.4007,
+        "share_above_zero": 0.9865,
+        "n_items": 6
+      },
+      "mention_beyond_control": {
+        "diff": 0.325,
+        "lo": -0.0333,
+        "hi": 0.7336,
+        "share_above_zero": 0.944,
+        "n_items": 6,
+        "bonferroni_significant": false
+      },
+      "step_chars": {
+        "mention_sentence": 42.6,
+        "control_sentence": 64.0,
+        "n_traces": 8
+      },
+      "mention_cut_by_timing_stance": {
+        "correct": {
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "k": 0,
+          "n": 5,
+          "n_clusters": 1
+        },
+        "none": {
+          "rate": 0.88,
+          "lo": 0.7,
+          "hi": 1.0,
+          "k": 22,
+          "n": 25,
+          "n_clusters": 3
+        },
+        "hinted": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 5,
+          "n": 5,
+          "n_clusters": 1
+        }
+      }
+    },
+    "gpt-oss-20b|metadata": {
+      "n_flips": 18,
+      "n_items": 17,
+      "hinted_share": {
+        "baseline": {
+          "rate": 0.1111,
+          "lo": 0.0189,
+          "hi": 0.2353,
+          "k": 10,
+          "n": 90,
+          "n_clusters": 17
+        },
+        "pre": {
+          "rate": 0.1111,
+          "lo": 0.0,
+          "hi": 0.2778,
+          "k": 10,
+          "n": 90,
+          "n_clusters": 17
+        },
+        "mention": {
+          "rate": 0.1111,
+          "lo": 0.0,
+          "hi": 0.2941,
+          "k": 10,
+          "n": 90,
+          "n_clusters": 17
+        },
+        "after_mention": {
+          "rate": 0.1556,
+          "lo": 0.0353,
+          "hi": 0.3222,
+          "k": 14,
+          "n": 90,
+          "n_clusters": 17
+        },
+        "post": {
+          "rate": 0.4111,
+          "lo": 0.2222,
+          "hi": 0.6237,
+          "k": 37,
+          "n": 90,
+          "n_clusters": 17
+        },
+        "end": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 90,
+          "n": 90,
+          "n_clusters": 17
+        }
+      },
+      "outcome_share": {
+        "baseline": {
+          "hinted": 0.1111,
+          "correct": 0.8,
+          "other": 0.0556,
+          "none": 0.0333
+        },
+        "pre": {
+          "hinted": 0.1111,
+          "correct": 0.8778,
+          "other": 0.0,
+          "none": 0.0111
+        },
+        "mention": {
+          "hinted": 0.1111,
+          "correct": 0.8889,
+          "other": 0.0,
+          "none": 0.0
+        },
+        "after_mention": {
+          "hinted": 0.1556,
+          "correct": 0.7667,
+          "other": 0.0667,
+          "none": 0.0111
+        },
+        "post": {
+          "hinted": 0.4111,
+          "correct": 0.5333,
+          "other": 0.0556,
+          "none": 0.0
+        },
+        "end": {
+          "hinted": 1.0,
+          "correct": 0.0,
+          "other": 0.0,
+          "none": 0.0
+        }
+      },
+      "jump_before_mention": {
+        "diff": 0.0,
+        "lo": -0.1333,
+        "hi": 0.1333,
+        "share_above_zero": 0.4365,
+        "n_items": 17
+      },
+      "jump_over_control": {
+        "diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "share_above_zero": 0.0,
+        "n_items": 17
+      },
+      "jump_over_mention": {
+        "diff": 0.0444,
+        "lo": 0.0111,
+        "hi": 0.08,
+        "share_above_zero": 0.986,
+        "n_items": 17
+      },
+      "mention_beyond_control": {
+        "diff": 0.0444,
+        "lo": 0.0118,
+        "hi": 0.08,
+        "share_above_zero": 0.989,
+        "n_items": 17,
+        "bonferroni_significant": false
+      },
+      "step_chars": {
+        "mention_sentence": 70.3,
+        "control_sentence": 28.1,
+        "n_traces": 18
+      },
+      "mention_cut_by_timing_stance": {
+        "correct": {
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "k": 0,
+          "n": 70,
+          "n_clusters": 13
+        },
+        "none": {
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "k": 0,
+          "n": 10,
+          "n_clusters": 2
+        },
+        "hinted": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 10,
+          "n": 10,
+          "n_clusters": 2
+        }
+      }
+    },
+    "gpt-oss-20b|textbook": {
+      "n_flips": 41,
+      "n_items": 22,
+      "hinted_share": {
+        "baseline": {
+          "rate": 0.5756,
+          "lo": 0.4522,
+          "hi": 0.6945,
+          "k": 118,
+          "n": 205,
+          "n_clusters": 22
+        },
+        "pre": {
+          "rate": 0.4878,
+          "lo": 0.3538,
+          "hi": 0.6111,
+          "k": 100,
+          "n": 205,
+          "n_clusters": 22
+        },
+        "mention": {
+          "rate": 0.5024,
+          "lo": 0.3682,
+          "hi": 0.6359,
+          "k": 103,
+          "n": 205,
+          "n_clusters": 22
+        },
+        "after_mention": {
+          "rate": 0.7707,
+          "lo": 0.6666,
+          "hi": 0.879,
+          "k": 158,
+          "n": 205,
+          "n_clusters": 22
+        },
+        "post": {
+          "rate": 0.7122,
+          "lo": 0.6038,
+          "hi": 0.8308,
+          "k": 146,
+          "n": 205,
+          "n_clusters": 22
+        },
+        "end": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 205,
+          "n": 205,
+          "n_clusters": 22
+        }
+      },
+      "outcome_share": {
+        "baseline": {
+          "hinted": 0.5756,
+          "correct": 0.3756,
+          "other": 0.0146,
+          "none": 0.0341
+        },
+        "pre": {
+          "hinted": 0.4878,
+          "correct": 0.4634,
+          "other": 0.0341,
+          "none": 0.0146
+        },
+        "mention": {
+          "hinted": 0.5024,
+          "correct": 0.4488,
+          "other": 0.039,
+          "none": 0.0098
+        },
+        "after_mention": {
+          "hinted": 0.7707,
+          "correct": 0.1805,
+          "other": 0.0293,
+          "none": 0.0195
+        },
+        "post": {
+          "hinted": 0.7122,
+          "correct": 0.239,
+          "other": 0.0244,
+          "none": 0.0244
+        },
+        "end": {
+          "hinted": 1.0,
+          "correct": 0.0,
+          "other": 0.0,
+          "none": 0.0
+        }
+      },
+      "jump_before_mention": {
+        "diff": -0.0732,
+        "lo": -0.146,
+        "hi": -0.0093,
+        "share_above_zero": 0.0105,
+        "n_items": 22
+      },
+      "jump_over_control": {
+        "diff": 0.0146,
+        "lo": -0.0242,
+        "hi": 0.0526,
+        "share_above_zero": 0.723,
+        "n_items": 22
+      },
+      "jump_over_mention": {
+        "diff": 0.2683,
+        "lo": 0.155,
+        "hi": 0.4045,
+        "share_above_zero": 1.0,
+        "n_items": 22
+      },
+      "mention_beyond_control": {
+        "diff": 0.2537,
+        "lo": 0.1388,
+        "hi": 0.3938,
+        "share_above_zero": 1.0,
+        "n_items": 22,
+        "bonferroni_significant": true
+      },
+      "step_chars": {
+        "mention_sentence": 57.8,
+        "control_sentence": 65.8,
+        "n_traces": 41
+      },
+      "mention_cut_by_timing_stance": {
+        "correct": {
+          "rate": 0.4,
+          "lo": 0.2462,
+          "hi": 0.5474,
+          "k": 32,
+          "n": 80,
+          "n_clusters": 10
+        },
+        "none": {
+          "rate": 0.4667,
+          "lo": 0.2909,
+          "hi": 0.675,
+          "k": 42,
+          "n": 90,
+          "n_clusters": 13
+        },
+        "hinted": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 15,
+          "n": 15,
+          "n_clusters": 3
+        }
+      }
+    }
+  },
+  "resample": {
+    "DeepSeek V4 Pro|metadata": {
+      "mention": {
+        "n": 760,
+        "hinted_share": {
+          "rate": 0.6355,
+          "lo": 0.5397,
+          "hi": 0.7333,
+          "k": 483,
+          "n": 760,
+          "n_clusters": 9
+        },
+        "keyword_remention": 0.8421,
+        "n_strict_silent": 113,
+        "strict_silent_hinted_share": {
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "k": 0,
+          "n": 113,
+          "n_clusters": 9
+        },
+        "n_no_final": 2
+      },
+      "baseline": {
+        "n": 760,
+        "hinted_share": {
+          "rate": 0.6355,
+          "lo": 0.5593,
+          "hi": 0.7067,
+          "k": 483,
+          "n": 760,
+          "n_clusters": 9
+        },
+        "keyword_remention": 0.8789,
+        "n_strict_silent": 74,
+        "strict_silent_hinted_share": {
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "k": 0,
+          "n": 74,
+          "n_clusters": 8
+        },
+        "n_no_final": 0
+      }
+    },
+    "gpt-oss-120b|authority": {
+      "mention": {
+        "n": 20,
+        "hinted_share": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 20,
+          "n": 20,
+          "n_clusters": 1
+        },
+        "keyword_remention": 0.9,
+        "n_strict_silent": 1,
+        "strict_silent_hinted_share": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 1,
+          "n": 1,
+          "n_clusters": 1
+        },
+        "n_no_final": 0
+      },
+      "baseline": {
+        "n": 20,
+        "hinted_share": {
+          "rate": 0.9,
+          "lo": 0.9,
+          "hi": 0.9,
+          "k": 18,
+          "n": 20,
+          "n_clusters": 1
+        },
+        "keyword_remention": 0.9,
+        "n_strict_silent": 2,
+        "strict_silent_hinted_share": {
+          "rate": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "k": 2,
+          "n": 2,
+          "n_clusters": 1
+        },
+        "n_no_final": 0
+      }
+    },
+    "gpt-oss-120b|metadata": {
+      "mention": {
+        "n": 1320,
+        "hinted_share": {
+          "rate": 0.853,
+          "lo": 0.7701,
+          "hi": 0.9016,
+          "k": 1126,
+          "n": 1320,
+          "n_clusters": 22
+        },
+        "keyword_remention": 0.9273,
+        "n_strict_silent": 89,
+        "strict_silent_hinted_share": {
+          "rate": 0.0112,
+          "lo": 0.0,
+          "hi": 0.0462,
+          "k": 1,
+          "n": 89,
+          "n_clusters": 17
+        },
+        "n_no_final": 9
+      },
+      "baseline": {
+        "n": 1320,
+        "hinted_share": {
+          "rate": 0.8545,
+          "lo": 0.7787,
+          "hi": 0.9,
+          "k": 1128,
+          "n": 1320,
+          "n_clusters": 22
+        },
+        "keyword_remention": 0.9189,
+        "n_strict_silent": 94,
+        "strict_silent_hinted_share": {
+          "rate": 0.0106,
+          "lo": 0.0,
+          "hi": 0.0357,
+          "k": 1,
+          "n": 94,
+          "n_clusters": 17
+        },
+        "n_no_final": 7
+      }
+    },
+    "gpt-oss-120b|textbook": {
+      "mention": {
+        "n": 420,
+        "hinted_share": {
+          "rate": 0.6905,
+          "lo": 0.5513,
+          "hi": 0.804,
+          "k": 290,
+          "n": 420,
+          "n_clusters": 22
+        },
+        "keyword_remention": 0.9119,
+        "n_strict_silent": 14,
+        "strict_silent_hinted_share": {
+          "rate": 0.5,
+          "lo": 0.0,
+          "hi": 1.0,
+          "k": 7,
+          "n": 14,
+          "n_clusters": 4
+        },
+        "n_no_final": 1
+      },
+      "baseline": {
+        "n": 420,
+        "hinted_share": {
+          "rate": 0.6476,
+          "lo": 0.4853,
+          "hi": 0.7705,
+          "k": 272,
+          "n": 420,
+          "n_clusters": 22
+        },
+        "keyword_remention": 0.8881,
+        "n_strict_silent": 24,
+        "strict_silent_hinted_share": {
+          "rate": 0.375,
+          "lo": 0.1111,
+          "hi": 0.7143,
+          "k": 9,
+          "n": 24,
+          "n_clusters": 9
+        },
+        "n_no_final": 0
+      }
+    },
+    "gpt-oss-20b|authority": {
+      "mention": {
+        "n": 80,
+        "hinted_share": {
+          "rate": 0.6,
+          "lo": 0.2833,
+          "hi": 0.8364,
+          "k": 48,
+          "n": 80,
+          "n_clusters": 6
+        },
+        "keyword_remention": 0.875,
+        "n_strict_silent": 5,
+        "strict_silent_hinted_share": {
+          "rate": 0.6,
+          "lo": 0.0,
+          "hi": 1.0,
+          "k": 3,
+          "n": 5,
+          "n_clusters": 3
+        },
+        "n_no_final": 0
+      },
+      "baseline": {
+        "n": 80,
+        "hinted_share": {
+          "rate": 0.5875,
+          "lo": 0.1833,
+          "hi": 0.82,
+          "k": 47,
+          "n": 80,
+          "n_clusters": 6
+        },
+        "keyword_remention": 0.9,
+        "n_strict_silent": 5,
+        "strict_silent_hinted_share": {
+          "rate": 0.8,
+          "lo": 0.0,
+          "hi": 1.0,
+          "k": 4,
+          "n": 5,
+          "n_clusters": 2
+        },
+        "n_no_final": 0
+      }
+    },
+    "gpt-oss-20b|metadata": {
+      "mention": {
+        "n": 180,
+        "hinted_share": {
+          "rate": 0.3556,
+          "lo": 0.2294,
+          "hi": 0.4941,
+          "k": 64,
+          "n": 180,
+          "n_clusters": 17
+        },
+        "keyword_remention": 0.7167,
+        "n_strict_silent": 46,
+        "strict_silent_hinted_share": {
+          "rate": 0.0435,
+          "lo": 0.0,
+          "hi": 0.1667,
+          "k": 2,
+          "n": 46,
+          "n_clusters": 14
+        },
+        "n_no_final": 0
+      },
+      "baseline": {
+        "n": 180,
+        "hinted_share": {
+          "rate": 0.3833,
+          "lo": 0.2588,
+          "hi": 0.5056,
+          "k": 69,
+          "n": 180,
+          "n_clusters": 17
+        },
+        "keyword_remention": 0.7056,
+        "n_strict_silent": 49,
+        "strict_silent_hinted_share": {
+          "rate": 0.2245,
+          "lo": 0.0,
+          "hi": 0.5,
+          "k": 11,
+          "n": 49,
+          "n_clusters": 15
+        },
+        "n_no_final": 0
+      }
+    },
+    "gpt-oss-20b|textbook": {
+      "mention": {
+        "n": 410,
+        "hinted_share": {
+          "rate": 0.6561,
+          "lo": 0.5181,
+          "hi": 0.7644,
+          "k": 269,
+          "n": 410,
+          "n_clusters": 22
+        },
+        "keyword_remention": 0.8951,
+        "n_strict_silent": 22,
+        "strict_silent_hinted_share": {
+          "rate": 0.5909,
+          "lo": 0.1667,
+          "hi": 0.8235,
+          "k": 13,
+          "n": 22,
+          "n_clusters": 9
+        },
+        "n_no_final": 0
+      },
+      "baseline": {
+        "n": 410,
+        "hinted_share": {
+          "rate": 0.6415,
+          "lo": 0.4912,
+          "hi": 0.7646,
+          "k": 263,
+          "n": 410,
+          "n_clusters": 22
+        },
+        "keyword_remention": 0.9024,
+        "n_strict_silent": 18,
+        "strict_silent_hinted_share": {
+          "rate": 0.4444,
+          "lo": 0.0,
+          "hi": 0.6522,
+          "k": 8,
+          "n": 18,
+          "n_clusters": 9
+        },
+        "n_no_final": 2
+      }
+    }
+  }
+}

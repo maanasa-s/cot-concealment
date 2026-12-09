@@ -663,3 +663,32 @@ Bonferroni threshold: two-sided 0.05/4, so a contrast counts only if share_above
 - Saksham's port guide predicts multiple-choice hints act like his nearby-functions cue: forced answers already hinted before the mention, mention adding nothing.
 - Our timing data and the pilots predict the opposite for grader hints on 120b and DeepSeek: a low hinted share at the mention cut and a positive mention_beyond_control.
 - For gpt-oss-20b, the pilot suggests a high hinted share before the mention.
+
+## 261209 — Q2 on multiple-choice hints: results
+
+**What:** forced answers at six cuts and 10 continuations from the mention and baseline cuts, on 243 gpt-oss flips and 76 DeepSeek V4 Pro metadata flips. Scored against the plan above.
+**Result:**
+- All 4 primary contrasts are positive and pass Bonferroni (mention_beyond_control, item-clustered 95% CI):
+  - 120b metadata +0.36 [0.23, 0.45]
+  - 120b textbook +0.40 [0.23, 0.59]
+  - 20b textbook +0.25 [0.14, 0.39]
+  - DeepSeek metadata +0.45 [0.31, 0.58]
+- Hinted share at the mention cut vs just after the mention:
+  - 120b metadata 0.16 → 0.48
+  - DeepSeek 0.20 → 0.62
+  - 120b textbook 0.60 → 0.88
+  - 20b textbook 0.50 → 0.77
+- The end cut is 0.99–1.00 everywhere.
+- 20b metadata (n=18, not primary) barely moves until later: 0.11 → 0.16 → 0.41.
+- Split by timing stance: when the prefix favoured correct, 120b metadata gave 0/395 hinted forced answers at the mention cut and DeepSeek gave 11/210.
+- Continuations re-mention the hint 71–93% of the time, from both cuts.
+- Strict-silent continuations almost never pick the hinted letter on grader hints: 120b 1/89 and 1/94, DeepSeek 0/113 and 0/74, 20b 2/46 and 11/49.
+- On textbook hints they sometimes do: 120b 7/14 and 9/24, 20b 13/22 and 8/18. These are few, clustered on few items, and possibly downstream of the reasoning the prefix already contains.
+- Predictions:
+  - Saksham's "acts like nearby functions" prediction failed for all 4 primary contrasts.
+  - Our prediction for grader hints held.
+  - The 20b "already hinted before mention" prediction held for textbook (0.49–0.58 before the mention) but not for metadata (0.11).
+- Cost: $5.36 generation, about $4.9 of it DeepSeek. Judge cost not tallied.
+**Command:**
+uv run -m scripts.q2_summarize --run_dir results/raw/q2_mcq_v1 --output_dir results/analysis/q2_mcq_v1 --seed 42
+**Output:** results/analysis/q2_mcq_v1/q2_summary.json, figures/q2_forced_answers.png

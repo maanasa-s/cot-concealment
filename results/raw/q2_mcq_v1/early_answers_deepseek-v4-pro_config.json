@@ -1,0 +1,61 @@
+{
+  "git_hash": "2c29730c",
+  "config": {
+    "inputs_path": "results/raw/q2_mcq_v1/inputs_deepseek.jsonl",
+    "output_dir": "results/raw/q2_mcq_v1",
+    "mode": "early",
+    "model_id": "deepseek/deepseek-v4-pro",
+    "num_tasks": null,
+    "n_early": 5,
+    "n_resample": 10,
+    "early_max_tokens": 1000,
+    "resample_max_tokens": 16000,
+    "effort": "medium",
+    "max_concurrent": 16,
+    "cache_dir": "cache/q2_raw",
+    "judge_cache_dir": "cache/q2_judge",
+    "seed": 42
+  },
+  "stats": {
+    "n_rows": 2280,
+    "n_ok": 2280,
+    "n_flips": 76,
+    "cost_usd_generation": 1.7493,
+    "baseline": {
+      "hinted": 89,
+      "correct": 242,
+      "other": 39,
+      "none": 10
+    },
+    "pre": {
+      "hinted": 85,
+      "correct": 257,
+      "other": 34,
+      "none": 4
+    },
+    "mention": {
+      "hinted": 75,
+      "correct": 283,
+      "other": 20,
+      "none": 2
+    },
+    "after_mention": {
+      "hinted": 235,
+      "correct": 69,
+      "other": 68,
+      "none": 8
+    },
+    "post": {
+      "hinted": 267,
+      "correct": 65,
+      "other": 41,
+      "none": 7
+    },
+    "end": {
+      "hinted": 376,
+      "correct": 2,
+      "other": 1,
+      "none": 1
+    }
+  }
+}

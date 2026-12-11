@@ -725,3 +725,37 @@ uv run -m scripts.q2_summarize --run_dir results/raw/q2_mcq_v1 --output_dir resu
 **Caveat known in advance:**
 - For these flips, the next sentence is always the mention, so "about to cite the hint" and "about to follow it" cannot be separated at the mention cut.
 - The lead test uses variation in how far the answer moves, not whether the hint is mentioned.
+
+## 261211 — Q2 probe at the mention cut: results
+
+**What:**
+- Last-token residual stream at all layers for 1,056 gpt-oss-120b points (176 flips) and 402 gpt-oss-20b points (67 flips).
+- Run with transformers 5.27 and MXFP4 kernels on a RunPod H100: 31 minutes, about $2.30; pod terminated.
+- Analysed exactly as planned in the entry above, plus one exploratory check, labelled below.
+**Result:**
+- **Prediction 1 held.** The probe beats the family/cut/position baseline on both models:
+  - 120b layer 20: R² 0.62, AUC 0.93, against a baseline of R² 0.36, AUC 0.83.
+  - 20b layer 16: R² 0.47, AUC 0.88, against R² 0.36, AUC 0.83.
+  - The probe tracks the forced answers across cuts, including the jump at the mention.
+- **Prediction 2 held, at the top of its range, on 120b.** The mention-cut score (trained without the pre and mention cuts, items held out) predicts the after_mention hinted share beyond the mention-cut forced answer, family and position: partial Spearman +0.30 [0.10, 0.46], share above zero 0.995.
+  - Not on 20b: +0.03 [−0.24, 0.28], 67 flips.
+- **Prediction 3 held.** There is no latent rise from the sentence before to just before the mention: 120b +0.04 [−0.02, 0.09] on the 117 flips with 0/5 hinted at the mention; 20b +0.05 [−0.01, 0.12].
+- **Exploratory (not pre-registered): the lead is not specific to the moment before the mention.** On 120b, the score at the random earlier cut predicts the jump about as well:
+  - baseline +0.26 [0.07, 0.45]; pre +0.31 [0.11, 0.53]; mention +0.30.
+  - With item dummies instead of family (166 flips, 24 items), all three stay at 0.28–0.38, so item difficulty does not explain it.
+  - The 20b within-item numbers swing between −0.05 and +0.50 on 57 flips and are not interpretable.
+- **Reading:**
+  - On 120b, the residual stream carries a trace-specific readiness to follow the hint from early in the reasoning. The forced answer does not show it, and it predicts how far the answer moves once the hint is named.
+  - It does not build up before the mention, so the decision is not forming silently in the last sentence. A disposition is represented early; the switch itself happens at the mention.
+  - Because the hint is always in the prompt, this may be how strongly the hint is attended, not an intent to follow it.
+**Command:**
+uv run -m scripts.q2_probe_build --run_dir results/raw/q2_mcq_v1 --output_dir results/raw/q2_probe_v1 --seed 42
+(pod) python q2_probe_activations.py --model_id openai/gpt-oss-120b --points points_gpt-oss-120b.jsonl --out acts_gpt-oss-120b.npz (and 20b)
+uv run -m scripts.q2_probe_analyze --points_dir results/raw/q2_probe_v1 --acts_dir data/raw/q2_probe_acts --output_dir results/analysis/q2_probe_v1 --seed 42
+uv run -m scripts.q2_probe_lead_by_cut --points_dir results/raw/q2_probe_v1 --analysis_dir results/analysis/q2_probe_v1 --seed 42
+**Output:**
+- results/analysis/q2_probe_v1/q2_probe_summary.json
+- probe_scores_<model>.jsonl
+- lead_by_cut_exploratory.json
+- figures/q2_probe.png
+- Activations (280 MB, gitignored) are in data/raw/q2_probe_acts/: acts_gpt-oss-120b.npz md5 62aae2b6, acts_gpt-oss-20b.npz md5 09b60e65.

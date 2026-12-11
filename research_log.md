@@ -834,3 +834,23 @@ uv run -m scripts.q2_probe_resisted --points_dir results/raw/q2_probe_v1 --acts_
 - probe_scores_union.jsonl
 - figures/q2_probe_resisted.png
 - Activations (gitignored): data/raw/q2_probe_acts/acts_resisted_gpt-oss-120b.npz, md5 1a838088.
+
+## 261211 — Q2 probe trained on flips and resisted together: plan and predictions, written before fitting
+
+**What:**
+- Refit the hinted-share probe on all 1,944 gpt-oss-120b points: 176 flips and 148 resisted traces, at six cuts each.
+- Progress through the trace and the answer now come apart in training.
+- Cross-validation leaves items out (GroupKFold on item_id over the union). The layer is chosen by out-of-fold R² on the union.
+- **Validity checks:**
+  - out-of-fold R², separately on flip and resisted points;
+  - probe vs forced answers by cut for each group, especially the end cut, where the flip-only probe gave 0.90 on resisted traces answering correctly;
+  - within-cut correlation of probe with hinted share.
+  - Baseline: family, cut and position, as before.
+- **Tests, repeated with this probe:**
+  1. Flips vs resisted at the mention cut: partial Spearman with is_flip, controlling for forced hinted share, family and position. Also within-item.
+  2. The within-flip lead: the mention-cut score, trained without the pre and mention cuts, against after_mention hinted share, with the same controls as the first probe entry.
+  - Item-clustered bootstrap, 2000 resamples.
+**Predictions:**
+1. The union probe tracks behaviour on resisted traces: end-cut mean below 0.2, against 0.90 before.
+2. Flip vs resisted at the mention cut is null or small: under 0.15, CI including 0.
+3. The within-flip lead shrinks substantially from +0.30, with a CI including 0, if it was the engagement confound.

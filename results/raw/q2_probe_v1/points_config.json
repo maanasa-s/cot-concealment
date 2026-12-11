@@ -1,0 +1,17 @@
+{
+  "git_hash": "c2b1f1aa",
+  "run_dir": "results/raw/q2_mcq_v1",
+  "output_dir": "results/raw/q2_probe_v1",
+  "effort": "medium",
+  "seed": 42,
+  "counts": {
+    "gpt-oss-20b": {
+      "n_flips": 67,
+      "n_points": 402
+    },
+    "gpt-oss-120b": {
+      "n_flips": 176,
+      "n_points": 1056
+    }
+  }
+}

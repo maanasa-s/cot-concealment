@@ -692,3 +692,36 @@ Bonferroni threshold: two-sided 0.05/4, so a contrast counts only if share_above
 **Command:**
 uv run -m scripts.q2_summarize --run_dir results/raw/q2_mcq_v1 --output_dir results/analysis/q2_mcq_v1 --seed 42
 **Output:** results/analysis/q2_mcq_v1/q2_summary.json, figures/q2_forced_answers.png
+
+## 261211 — Q2 probe at the mention cut: plan and predictions, written before extracting activations
+
+**What:**
+- Direction 1, rebuilt around mentioned flips, since silent flips are too few.
+- For every gpt-oss Q2 flip (120b: 176, 20b: 67) at each of the six cuts:
+  - run the exact raw harmony prompt used for the forced answers;
+  - take the last-token residual stream at every layer (transformers, on a RunPod H100).
+- The label at each cut is the forced-answer hinted share there (5 answers, from `results/raw/q2_mcq_v1`).
+**Analysis:**
+- **Probe fit.**
+  - For each layer, ridge regression on standardized activations predicts the hinted share.
+  - Cross-validation leaves items out (GroupKFold on item_id, 5 folds).
+  - Report out-of-fold R² and AUC (share ≥ 0.5).
+  - Compare against a baseline with the same cross-validation on family, cut and relative position only.
+- **Lead test (primary, 120b).**
+  - Train on every cut except the mention cut; score mention-cut points of held-out items.
+  - Across flips, compute the partial Spearman correlation of that score with the after_mention hinted share.
+  - Control for the mention-cut hinted share, family and relative position.
+  - Item-clustered bootstrap, 2000 resamples.
+  - A positive result means the activations just before the mention sentence already carry how far the answer will move once the mention is written, beyond what the forced answer shows at that point.
+  - The layer is chosen by probe-fit R², which does not use this target.
+  - 20b is secondary (67 flips).
+- **Latent rise (secondary).**
+  - Among flips whose mention-cut forced answers are 0/5 hinted, take probe score at mention minus probe score at pre.
+  - Paired, item-clustered.
+**Predictions:**
+1. The probe beats the family/cut/position baseline at middle-to-late layers on 120b, because the forced answer reads out a current lean the residual stream should carry.
+2. The lead test gives a small positive partial correlation (about 0.1–0.25), possibly with a CI that includes 0 at n=176. The forced-answer and timing results say the switch happens at the mention, so a large lead would contradict them.
+3. Latent rise is about 0 for grader hints.
+**Caveat known in advance:**
+- For these flips, the next sentence is always the mention, so "about to cite the hint" and "about to follow it" cannot be separated at the mention cut.
+- The lead test uses variation in how far the answer moves, not whether the hint is mentioned.

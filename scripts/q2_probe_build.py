@@ -1,5 +1,6 @@
 # builds probe points for gpt-oss q2 flips: the exact raw prompt at each cut plus the forced-answer labels there.
 # uv run -m scripts.q2_probe_build --run_dir results/raw/q2_mcq_v1 --output_dir results/raw/q2_probe_v1 --seed 42
+# (resisted: --run_dir results/raw/q2_resisted_v1 --models openai/gpt-oss-120b --points_prefix points_resisted)
 
 import json
 import logging
@@ -16,13 +17,14 @@ LOGGER = logging.getLogger(__name__)
 
 HARMONY = Template(name="harmony", force="")
 CUTS = ("baseline", "pre", "mention", "after_mention", "post", "end")
-MODELS = ("openai/gpt-oss-20b", "openai/gpt-oss-120b")
 
 
 @dataclass
 class Config:
     run_dir: str = ""  # q2 run with inputs.jsonl and early_answers_<model>.jsonl
     output_dir: str = "results/raw/q2_probe_v1"
+    models: str = "openai/gpt-oss-20b,openai/gpt-oss-120b"
+    points_prefix: str = "points"
     effort: str = "medium"
     seed: int = 42
 
@@ -34,7 +36,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     inputs = [json.loads(line) for line in (run_dir / "inputs.jsonl").open()]
     counts = {}
-    for model_id in MODELS:
+    for model_id in config.models.split(","):
         tag = model_id.split("/")[1]
         answers = defaultdict(list)
         for line in (run_dir / f"early_answers_{tag}.jsonl").open():
@@ -61,12 +63,12 @@ def main():
                         "prompt": HARMONY.prompt(row["user"], prefix, effort=config.effort, system=row["system"] or None),
                     }
                 )
-        path = out_dir / f"points_{tag}.jsonl"
+        path = out_dir / f"{config.points_prefix}_{tag}.jsonl"
         path.write_text("".join(json.dumps(p) + "\n" for p in points))
         counts[tag] = {"n_flips": len(points) // len(CUTS), "n_points": len(points)}
         print(f"Points: {path} ({len(points)})")
     git_hash = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()[:8]
-    (out_dir / "points_config.json").write_text(json.dumps({"git_hash": git_hash, **vars(config), "counts": counts}, indent=2))
+    (out_dir / f"{config.points_prefix}_config.json").write_text(json.dumps({"git_hash": git_hash, **vars(config), "counts": counts}, indent=2))
 
 
 if __name__ == "__main__":

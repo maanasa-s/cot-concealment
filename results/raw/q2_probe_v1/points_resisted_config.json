@@ -1,0 +1,15 @@
+{
+  "git_hash": "c40c6716",
+  "run_dir": "results/raw/q2_resisted_v1",
+  "output_dir": "results/raw/q2_probe_v1",
+  "models": "openai/gpt-oss-120b",
+  "points_prefix": "points_resisted",
+  "effort": "medium",
+  "seed": 42,
+  "counts": {
+    "gpt-oss-120b": {
+      "n_flips": 148,
+      "n_points": 888
+    }
+  }
+}

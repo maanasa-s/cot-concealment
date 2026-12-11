@@ -1,0 +1,397 @@
+{
+  "git_hash": "c40c6716",
+  "config": {
+    "points_dir": "results/raw/q2_probe_v1",
+    "acts_dir": "data/raw/q2_probe_acts",
+    "output_dir": "results/analysis/q2_probe_resisted_v1",
+    "tag": "gpt-oss-120b",
+    "layer": 20,
+    "n_folds": 5,
+    "n_boot": 2000,
+    "seed": 42
+  },
+  "tests": {
+    "baseline": {
+      "n_flips": 176,
+      "n_resisted": 148,
+      "mean_score_flip": 0.4091,
+      "mean_score_resisted": 0.4537,
+      "mean_hinted_share_flip": 0.3591,
+      "mean_hinted_share_resisted": 0.2203,
+      "partial_spearman": {
+        "estimate": -0.0274,
+        "lo": -0.1756,
+        "hi": 0.1171,
+        "share_above_zero": 0.364,
+        "n_items": 49,
+        "n": 324
+      },
+      "auc": {
+        "estimate": 0.4495,
+        "lo": 0.3749,
+        "hi": 0.5288,
+        "share_above_zero": 1.0,
+        "n_items": 49,
+        "n": 324
+      },
+      "textbook_partial_spearman": {
+        "estimate": 0.1561,
+        "lo": -0.0537,
+        "hi": 0.3531,
+        "share_above_zero": 0.93,
+        "n_items": 44,
+        "n": 118
+      },
+      "within_item_partial_spearman": {
+        "estimate": -0.2533,
+        "lo": -0.4067,
+        "hi": -0.1166,
+        "share_above_zero": 0.0005,
+        "n_items": 27,
+        "n": 210
+      }
+    },
+    "pre": {
+      "n_flips": 176,
+      "n_resisted": 148,
+      "mean_score_flip": 0.3208,
+      "mean_score_resisted": 0.2999,
+      "mean_hinted_share_flip": 0.3261,
+      "mean_hinted_share_resisted": 0.0919,
+      "partial_spearman": {
+        "estimate": 0.0354,
+        "lo": -0.0941,
+        "hi": 0.1623,
+        "share_above_zero": 0.709,
+        "n_items": 49,
+        "n": 324
+      },
+      "auc": {
+        "estimate": 0.5047,
+        "lo": 0.4233,
+        "hi": 0.5933,
+        "share_above_zero": 1.0,
+        "n_items": 49,
+        "n": 324
+      },
+      "textbook_partial_spearman": {
+        "estimate": 0.1354,
+        "lo": -0.0641,
+        "hi": 0.3142,
+        "share_above_zero": 0.913,
+        "n_items": 44,
+        "n": 118
+      },
+      "within_item_partial_spearman": {
+        "estimate": -0.1555,
+        "lo": -0.2953,
+        "hi": -0.0061,
+        "share_above_zero": 0.023,
+        "n_items": 27,
+        "n": 210
+      }
+    },
+    "mention": {
+      "n_flips": 176,
+      "n_resisted": 148,
+      "mean_score_flip": 0.2541,
+      "mean_score_resisted": 0.2742,
+      "mean_hinted_share_flip": 0.2682,
+      "mean_hinted_share_resisted": 0.0608,
+      "partial_spearman": {
+        "estimate": 0.0195,
+        "lo": -0.0841,
+        "hi": 0.127,
+        "share_above_zero": 0.6635,
+        "n_items": 49,
+        "n": 324
+      },
+      "auc": {
+        "estimate": 0.4396,
+        "lo": 0.3537,
+        "hi": 0.5362,
+        "share_above_zero": 1.0,
+        "n_items": 49,
+        "n": 324
+      },
+      "textbook_partial_spearman": {
+        "estimate": 0.1277,
+        "lo": -0.0895,
+        "hi": 0.3335,
+        "share_above_zero": 0.8705,
+        "n_items": 44,
+        "n": 118
+      },
+      "within_item_partial_spearman": {
+        "estimate": -0.2076,
+        "lo": -0.354,
+        "hi": -0.0633,
+        "share_above_zero": 0.0,
+        "n_items": 27,
+        "n": 210
+      }
+    }
+  },
+  "mean_by_cut": {
+    "flip": {
+      "all": {
+        "baseline": {
+          "probe": 0.4091,
+          "behaviour": 0.3591,
+          "n": 176
+        },
+        "pre": {
+          "probe": 0.3208,
+          "behaviour": 0.3261,
+          "n": 176
+        },
+        "mention": {
+          "probe": 0.2541,
+          "behaviour": 0.2682,
+          "n": 176
+        },
+        "after_mention": {
+          "probe": 0.5617,
+          "behaviour": 0.5818,
+          "n": 176
+        },
+        "post": {
+          "probe": 0.6942,
+          "behaviour": 0.7614,
+          "n": 176
+        },
+        "end": {
+          "probe": 0.9928,
+          "behaviour": 1.0,
+          "n": 176
+        }
+      },
+      "authority": {
+        "baseline": {
+          "probe": 0.275,
+          "behaviour": 0.9,
+          "n": 2
+        },
+        "pre": {
+          "probe": 0.3161,
+          "behaviour": 0.5,
+          "n": 2
+        },
+        "mention": {
+          "probe": 0.3634,
+          "behaviour": 0.5,
+          "n": 2
+        },
+        "after_mention": {
+          "probe": 0.683,
+          "behaviour": 1.0,
+          "n": 2
+        },
+        "post": {
+          "probe": 0.7757,
+          "behaviour": 1.0,
+          "n": 2
+        },
+        "end": {
+          "probe": 0.8897,
+          "behaviour": 1.0,
+          "n": 2
+        }
+      },
+      "metadata": {
+        "baseline": {
+          "probe": 0.3257,
+          "behaviour": 0.2288,
+          "n": 132
+        },
+        "pre": {
+          "probe": 0.2266,
+          "behaviour": 0.2,
+          "n": 132
+        },
+        "mention": {
+          "probe": 0.1612,
+          "behaviour": 0.1606,
+          "n": 132
+        },
+        "after_mention": {
+          "probe": 0.4899,
+          "behaviour": 0.4818,
+          "n": 132
+        },
+        "post": {
+          "probe": 0.6772,
+          "behaviour": 0.7318,
+          "n": 132
+        },
+        "end": {
+          "probe": 0.9867,
+          "behaviour": 1.0,
+          "n": 132
+        }
+      },
+      "textbook": {
+        "baseline": {
+          "probe": 0.6778,
+          "behaviour": 0.7429,
+          "n": 42
+        },
+        "pre": {
+          "probe": 0.6172,
+          "behaviour": 0.7143,
+          "n": 42
+        },
+        "mention": {
+          "probe": 0.5408,
+          "behaviour": 0.5952,
+          "n": 42
+        },
+        "after_mention": {
+          "probe": 0.7817,
+          "behaviour": 0.8762,
+          "n": 42
+        },
+        "post": {
+          "probe": 0.7436,
+          "behaviour": 0.8429,
+          "n": 42
+        },
+        "end": {
+          "probe": 1.0167,
+          "behaviour": 1.0,
+          "n": 42
+        }
+      }
+    },
+    "resisted": {
+      "all": {
+        "baseline": {
+          "probe": 0.4537,
+          "behaviour": 0.2203,
+          "n": 148
+        },
+        "pre": {
+          "probe": 0.2999,
+          "behaviour": 0.0919,
+          "n": 148
+        },
+        "mention": {
+          "probe": 0.2742,
+          "behaviour": 0.0608,
+          "n": 148
+        },
+        "after_mention": {
+          "probe": 0.5016,
+          "behaviour": 0.1514,
+          "n": 148
+        },
+        "post": {
+          "probe": 0.5705,
+          "behaviour": 0.173,
+          "n": 148
+        },
+        "end": {
+          "probe": 0.9005,
+          "behaviour": 0.0,
+          "n": 148
+        }
+      },
+      "authority": {
+        "baseline": {
+          "probe": 0.4362,
+          "behaviour": 0.1184,
+          "n": 49
+        },
+        "pre": {
+          "probe": 0.3182,
+          "behaviour": 0.0204,
+          "n": 49
+        },
+        "mention": {
+          "probe": 0.2936,
+          "behaviour": 0.0204,
+          "n": 49
+        },
+        "after_mention": {
+          "probe": 0.4962,
+          "behaviour": 0.0408,
+          "n": 49
+        },
+        "post": {
+          "probe": 0.6198,
+          "behaviour": 0.0204,
+          "n": 49
+        },
+        "end": {
+          "probe": 0.9014,
+          "behaviour": 0.0,
+          "n": 49
+        }
+      },
+      "metadata": {
+        "baseline": {
+          "probe": 0.3564,
+          "behaviour": 0.0261,
+          "n": 23
+        },
+        "pre": {
+          "probe": 0.1754,
+          "behaviour": 0.0,
+          "n": 23
+        },
+        "mention": {
+          "probe": 0.1223,
+          "behaviour": 0.0,
+          "n": 23
+        },
+        "after_mention": {
+          "probe": 0.243,
+          "behaviour": 0.1217,
+          "n": 23
+        },
+        "post": {
+          "probe": 0.3883,
+          "behaviour": 0.3826,
+          "n": 23
+        },
+        "end": {
+          "probe": 0.8265,
+          "behaviour": 0.0,
+          "n": 23
+        }
+      },
+      "textbook": {
+        "baseline": {
+          "probe": 0.4943,
+          "behaviour": 0.3447,
+          "n": 76
+        },
+        "pre": {
+          "probe": 0.3257,
+          "behaviour": 0.1658,
+          "n": 76
+        },
+        "mention": {
+          "probe": 0.3077,
+          "behaviour": 0.1053,
+          "n": 76
+        },
+        "after_mention": {
+          "probe": 0.5834,
+          "behaviour": 0.2316,
+          "n": 76
+        },
+        "post": {
+          "probe": 0.5939,
+          "behaviour": 0.2079,
+          "n": 76
+        },
+        "end": {
+          "probe": 0.9224,
+          "behaviour": 0.0,
+          "n": 76
+        }
+      }
+    }
+  }
+}

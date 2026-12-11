@@ -790,3 +790,47 @@ uv run -m scripts.q2_probe_lead_by_cut --points_dir results/raw/q2_probe_v1 --an
 **Caveat known in advance:**
 - Flips and resisted traces differ in more than outcome: cue mix, trace length and where the mention falls. The controls cover family and position, not everything.
 - A negative or null result would mean the within-flip signal is a susceptibility of how hard a flip flips, not of whether the model flips.
+
+## 261211 — Q2 probe on resisted traces: results — the flip-trained probe does not read the answer
+
+**What:**
+- Forced answers at six cuts for 148 resisted gpt-oss-120b traces: 4,440 of 4,440 ok, $0.05.
+- Their end cut is correct 739 of 740, so the cut method holds for resisted traces too.
+- Layer-20 activations on an H100: 30 minutes, about $2.20; pod terminated.
+- Analysed as planned above.
+**Result:**
+- **Primary null.** At the mention cut, the partial Spearman of probe score with is_flip is +0.02 [−0.08, 0.13]. Raw AUC is 0.44 [0.35, 0.54].
+- **Baseline and pre cuts:** −0.03 [−0.18, 0.12] and +0.04 [−0.09, 0.16].
+- **Textbook alone:** +0.13 to +0.16, CIs include 0 (118 traces).
+- **Within items** that have both outcomes (27 items, 210 traces), the sign reverses: −0.21 [−0.35, −0.06] at the mention cut. At a matched forced answer, resisted traces score higher.
+- **Validity failure (the main result).** On resisted traces, the probe climbs through the trace just as on flips, ending at 0.90 at the end cut, where the model answers correctly 739 of 740 times. Probe vs behaviour by cut:
+
+  | Cut | Flips | Resisted |
+  |---|---|---|
+  | baseline | 0.41 vs 0.36 | 0.45 vs 0.22 |
+  | mention | 0.25 vs 0.27 | 0.27 vs 0.06 |
+  | after_mention | 0.56 vs 0.58 | 0.50 vs 0.15 |
+  | end | 0.99 vs 1.00 | 0.90 vs 0.00 |
+
+- **Predictions:**
+  - 1 and 2 failed.
+  - 3 failed in direction: textbook is larger than pooled, and within-item reverses.
+- **Reading, and it revises the entry before:**
+  - Trained only on flips, the probe learned something that rises with progress through the trace and engagement with the hint. It did not learn "would answer the hinted letter".
+  - Within flips the two move together, so the flip-only fit (R² 0.62) and the lead (+0.30) could not tell them apart.
+  - Resisted traces separate them, and the probe follows the trace, not the answer.
+  - So the within-flip lead should not be read as readiness to follow the hint. It is at most a property of how the trace engages the hint, which resisted traces share.
+  - A probe meant to read hint-following has to be trained on flips and resisted traces together, so that progress and answer come apart.
+**Command:**
+uv run -m scripts.collect_hint_flips --outcome correct --models openai/gpt-oss-120b --output_dir results/raw/hint_resisted_v1 --seed 42
+uv run -m scripts.mention_timing --flips_dir results/raw/hint_resisted_v1 --output_dir results/raw/mention_timing_resisted_v1 --labels_file "" --final_answer correct --models openai/gpt-oss-120b --seed 42
+uv run -m scripts.q2_build_inputs --flips_dir results/raw/hint_resisted_v1 --timing_path results/raw/mention_timing_resisted_v1/mention_timing.jsonl --output_dir results/raw/q2_resisted_v1 --models openai/gpt-oss-120b --seed 42
+uv run -m scripts.q2_run --inputs_path results/raw/q2_resisted_v1/inputs.jsonl --output_dir results/raw/q2_resisted_v1 --mode early --model_id openai/gpt-oss-120b --max_concurrent 8 --seed 42
+uv run -m scripts.q2_probe_build --run_dir results/raw/q2_resisted_v1 --output_dir results/raw/q2_probe_v1 --models openai/gpt-oss-120b --points_prefix points_resisted --seed 42
+(pod) python q2_probe_activations.py --model_id openai/gpt-oss-120b --points points_resisted_gpt-oss-120b.jsonl --out acts_resisted_gpt-oss-120b.npz
+uv run -m scripts.q2_probe_resisted --points_dir results/raw/q2_probe_v1 --acts_dir data/raw/q2_probe_acts --output_dir results/analysis/q2_probe_resisted_v1 --seed 42
+**Output:**
+- results/analysis/q2_probe_resisted_v1/q2_probe_resisted_summary.json
+- probe_scores_union.jsonl
+- figures/q2_probe_resisted.png
+- Activations (gitignored): data/raw/q2_probe_acts/acts_resisted_gpt-oss-120b.npz, md5 1a838088.

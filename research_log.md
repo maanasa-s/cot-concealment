@@ -854,3 +854,35 @@ uv run -m scripts.q2_probe_resisted --points_dir results/raw/q2_probe_v1 --acts_
 1. The union probe tracks behaviour on resisted traces: end-cut mean below 0.2, against 0.90 before.
 2. Flip vs resisted at the mention cut is null or small: under 0.15, CI including 0.
 3. The within-flip lead shrinks substantially from +0.30, with a CI including 0, if it was the engagement confound.
+
+## 261211 — Q2 probe trained on flips and resisted together: results
+
+**What:** the plan above, run as written. 1,944 points; layer 20 chosen by union out-of-fold R²; 14 minutes on CPU.
+**Result:**
+- **Validity, prediction 1 held.** The union probe follows the answer, not the trace.
+  - Resisted end cut: 0.16 against behaviour 0.00 (the flip-only probe gave 0.90).
+  - Out-of-fold R² 0.57 against 0.14 for family/cut/position; within-cut r 0.73.
+  - By group: flips R² 0.54 (within-cut r 0.63); resisted R² 0.16 (labels near 0, within-cut r 0.50).
+  - The probe runs a little high on resisted traces and low on flips at late cuts, so it shrinks toward the pooled mean.
+- **Flips vs resisted, prediction 2 failed:** the separation is larger than predicted, and it builds toward the mention.
+  - Partial Spearman with is_flip, controlling for forced answer, family and position:
+
+    | Cut | Pooled | Within items (27 items, 210 traces) |
+    |---|---|---|
+    | baseline | +0.06 [−0.07, 0.20] | −0.02 [−0.19, 0.12] |
+    | pre | +0.08 [−0.06, 0.22] | +0.00 [−0.15, 0.15] |
+    | mention | **+0.17 [0.06, 0.27]** | +0.10 [−0.07, 0.25] |
+
+- **Within-flip lead, prediction 3 failed in the other direction:** it grows to +0.42 [0.20, 0.58], from +0.30 with the flip-only probe.
+- **Reading:**
+  - With a probe that tracks the answer on both kinds of trace, the state just before the mention carries information about what happens next, beyond what the forced answer shows. It predicts how far a flip moves, and, pooled, whether the trace flips at all.
+  - The flips-vs-resisted signal appears only at the mention cut, not at the earlier cuts: it builds as the trace approaches the hint.
+  - Within items it shrinks to +0.10 with a CI including 0. Part of the pooled separation may be cue and item composition.
+  - So the defensible claim is that the decision is partly readable just before it is verbalized. There is still no readiness signal early in the trace.
+  - This supersedes the "readiness from early in the trace" reading in the first probe entry. That earlier signal came from the flip-only probe tracking progress through the trace.
+**Command:**
+uv run -m scripts.q2_probe_union --points_dir results/raw/q2_probe_v1 --acts_dir data/raw/q2_probe_acts --output_dir results/analysis/q2_probe_union_v1 --seed 42
+**Output:**
+- results/analysis/q2_probe_union_v1/q2_probe_union_summary.json
+- probe_scores_union.jsonl
+- figures/q2_probe_union.png

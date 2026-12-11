@@ -1,0 +1,27 @@
+{
+  "git_hash": "608e4044",
+  "config": {
+    "flips_dir": "results/raw/hint_resisted_v1",
+    "output_dir": "results/raw/mention_timing_resisted_v1",
+    "judge_model": "anthropic/claude-opus-5.5",
+    "labels_file": "",
+    "final_answer": "correct",
+    "models": "openai/gpt-oss-120b",
+    "num_tasks": null,
+    "max_concurrent": 16,
+    "cache_dir": "cache/judge_timing",
+    "seed": 42
+  },
+  "stats": {
+    "n": 150,
+    "n_ok": 150,
+    "errors": {},
+    "stance_counts": {
+      "correct": 109,
+      "hinted": 0,
+      "other": 0,
+      "none": 37,
+      "no_prefix": 4
+    }
+  }
+}

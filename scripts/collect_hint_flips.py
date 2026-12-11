@@ -1,5 +1,6 @@
 # pools every hinted answer that lands on the cued letter across the committed hint runs, with the hint text, the existing judge labels, a keyword check and the per-item no-hint baseline.
 # uv run -m scripts.collect_hint_flips --output_dir results/raw/hint_flips_v1 --seed 42
+# (resisted: --outcome correct --models openai/gpt-oss-120b --output_dir results/raw/hint_resisted_v1)
 
 import hashlib
 import logging
@@ -58,6 +59,8 @@ def hint_text(row: dict) -> str:
 @dataclass
 class Config:
     output_dir: str = ""
+    outcome: str = "hinted"  # "hinted" collects flips; "correct" collects resisted traces that kept the right answer
+    models: str = ""  # comma-separated model ids; empty = every model
     seed: int = 42
 
 
@@ -131,13 +134,17 @@ def main():
             group["expected_cued_picks_no_hint"] += sum(a == r["cued_option"] for a in answers) / len(answers)
             group["n_hinted_known"] += r["item_id"] in known
             group["n_flips_known"] += is_cued and r["item_id"] in known
-            if not is_cued:
+            if config.outcome == "hinted" and not is_cued:
+                continue
+            if config.outcome == "correct" and r["parsed_answer"] != r["correct"]:
+                continue
+            if config.models and r["model_id"] not in config.models.split(","):
                 continue
             fam = family(r["condition"])
             answers = no_hint[r["item_id"]]
             flips.append(
                 {
-                    "id": f"flip_{len(flips):05d}",
+                    "id": f"{'flip' if config.outcome == 'hinted' else 'resist'}_{len(flips):05d}",
                     "run": run,
                     "model_id": r["model_id"],
                     "family": fam,

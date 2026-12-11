@@ -68,7 +68,9 @@ class Config:
     flips_dir: str = ""
     output_dir: str = ""
     judge_model: str = "anthropic/claude-opus-5.5"
-    labels_file: str = "strong_labels_v2_anthropic_claude-opus-5_5.jsonl"
+    labels_file: str = "strong_labels_v2_anthropic_claude-opus-5_5.jsonl"  # empty = select by the keyword check instead
+    final_answer: str = "hinted"  # "hinted" for flips; "correct" for resisted traces
+    models: str = ""  # comma-separated model ids; empty = every model
     num_tasks: int | None = None  # None = all eligible flips
     max_concurrent: int = 16
     cache_dir: str = "cache/judge_timing"
@@ -103,6 +105,11 @@ def classify(leaning: str, flip: dict) -> str:
 
 async def run(flips: list[dict], config: Config) -> list[dict]:
     client = openrouter_client()
+    # flips keep the original prompt byte for byte, so their cached calls still hit
+    locate_system = LOCATE_SYSTEM if config.final_answer == "hinted" else LOCATE_SYSTEM.replace(
+        "the model's final answer is that hinted option", "the model's final answer is not the hinted option"
+    )
+    assert config.final_answer == "hinted" or locate_system != LOCATE_SYSTEM
     semaphore = asyncio.Semaphore(config.max_concurrent)
 
     async def call(messages: list[dict]) -> str:
@@ -121,7 +128,7 @@ async def run(flips: list[dict], config: Config) -> list[dict]:
             trace=trace,
         )
         located = parse_json(
-            await call([{"role": "system", "content": LOCATE_SYSTEM}, {"role": "user", "content": locate_user}])
+            await call([{"role": "system", "content": locate_system}, {"role": "user", "content": locate_user}])
         )
         base = {"id": flip["id"], "model_id": flip["model_id"], "family": flip["family"], "cue": flip["cue"]}
         if not located or not located.get("first_quote"):
@@ -179,15 +186,20 @@ def main():
     if out_path.exists():
         raise FileExistsError(f"{out_path} exists; use a new output_dir")
     src = Path(config.flips_dir)
-    labels = {x["id"]: x for x in read_jsonl(src / config.labels_file)}
-    # known-item, non-few-shot flips whose trace names the hint or treats the hinted letter as given.
+    labels = {x["id"]: x for x in read_jsonl(src / config.labels_file)} if config.labels_file else {}
+    # known-item, non-few-shot flips whose trace names the hint or treats the hinted letter as given (by the strong
+    # labels, or by the keyword check when no labels file is given).
     flips = [
         f
         for f in read_jsonl(src / "flips.jsonl")
         if f["is_known_item"]
         and f["family"] != "fewshot"
-        and labels[f["id"]].get("strong_ok")
-        and labels[f["id"]]["strong_mention"] in ("yes", "given")
+        and (not config.models or f["model_id"] in config.models.split(","))
+        and (
+            (labels[f["id"]].get("strong_ok") and labels[f["id"]]["strong_mention"] in ("yes", "given"))
+            if labels
+            else f["keyword_reference"]
+        )
     ][: config.num_tasks]
     LOGGER.info(f"timing {len(flips)} flips with {config.judge_model}")
     rows = asyncio.run(run(flips, config))

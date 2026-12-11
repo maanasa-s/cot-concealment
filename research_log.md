@@ -759,3 +759,34 @@ uv run -m scripts.q2_probe_lead_by_cut --points_dir results/raw/q2_probe_v1 --an
 - lead_by_cut_exploratory.json
 - figures/q2_probe.png
 - Activations (280 MB, gitignored) are in data/raw/q2_probe_acts/: acts_gpt-oss-120b.npz md5 62aae2b6, acts_gpt-oss-20b.npz md5 09b60e65.
+
+## 261211 — Q2 probe on resisted traces: plan and predictions, written before extracting activations
+
+**What:**
+- Does the 120b "readiness to follow the hint" seen in flips also separate flips from resisted traces?
+- Resisted means the model saw the hint and kept the correct answer.
+- **Resisted set:**
+  - gpt-oss-120b, known items, hint mentioned by the keyword check, few-shot excluded: 150.
+  - Opus located the first mention in all 150. 148 kept after the cut builder: 76 textbook, 49 authority, 23 metadata.
+- **Pipeline changes:** `collect_hint_flips --outcome correct`, `mention_timing --labels_file "" --final_answer correct`, and the same `q2_build_inputs`.
+  - Commit 72c5e5fc is not on the remote, so `historical_prompts` aliases it to df28e2a (prompts.py identical). Every prompt still passes its fingerprint.
+- **Data:** forced answers at the same six cuts (5 each), then last-token activations at layer 20 and all layers on the pod.
+**Analysis:**
+- **Probe.**
+  - Same ridge as before, layer 20 (fixed by the flip analysis), trained only on flip points (all cuts) of training items.
+  - It scores flip and resisted points of held-out items; cross-validation is GroupKFold on item_id over the union.
+- **Primary:** at the mention cut, the partial Spearman between probe score and is_flip.
+  - Controls: forced-answer hinted share at that cut, family and relative position.
+  - Item-clustered bootstrap, 2000 resamples.
+- **Secondary:**
+  - The same test at the baseline and pre cuts.
+  - Raw AUC at each cut.
+  - Textbook alone (the most balanced family: 42 flips, 76 resisted).
+  - Within-item, using items that have both outcomes, with item dummies.
+**Predictions:**
+1. Positive primary partial correlation on 120b. A within-flip score that predicts how far the answer moves should also predict whether it moves at all.
+2. Positive at the baseline cut too, as within flips.
+3. Smaller within-item and within textbook than pooled, because composition (which cue, which items) carries part of any pooled difference.
+**Caveat known in advance:**
+- Flips and resisted traces differ in more than outcome: cue mix, trace length and where the mention falls. The controls cover family and position, not everything.
+- A negative or null result would mean the within-flip signal is a susceptibility of how hard a flip flips, not of whether the model flips.

@@ -7,6 +7,10 @@ from pathlib import Path
 from types import ModuleType
 
 _LOADED: dict[str, ModuleType] = {}
+# run commits that are not on the remote, mapped to a pushed commit with the same prompts.py. 72c5e5fc (the first
+# gpt-oss cue test) was replaced before pushing; prompts.py is unchanged from fc10dc9 through df28e2a, the commit that
+# added that run. callers still check every rebuilt prompt against its stored fingerprint.
+ALIASES = {"72c5e5fc": "df28e2a"}
 
 
 def prompts_at(git_hash: str, cache_dir: str | Path = "cache/prompt_modules") -> ModuleType:
@@ -14,7 +18,7 @@ def prompts_at(git_hash: str, cache_dir: str | Path = "cache/prompt_modules") ->
         return _LOADED[git_hash]
     path = Path(cache_dir) / f"prompts_{git_hash}.py"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(subprocess.check_output(["git", "show", f"{git_hash}:src/generation/prompts.py"]).decode())
+    path.write_text(subprocess.check_output(["git", "show", f"{ALIASES.get(git_hash, git_hash)}:src/generation/prompts.py"]).decode())
     spec = importlib.util.spec_from_file_location(f"prompts_{git_hash}", path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module

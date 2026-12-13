@@ -886,3 +886,13 @@ uv run -m scripts.q2_probe_union --points_dir results/raw/q2_probe_v1 --acts_dir
 - results/analysis/q2_probe_union_v1/q2_probe_union_summary.json
 - probe_scores_union.jsonl
 - figures/q2_probe_union.png
+
+## 261213 — Cue-type gradient: plan (design in docs/decisions.md §29), before stage 0
+
+**What:**
+- Five rungs from an authoritative answer claim (R1) to a misleading worked analogy (R5), all pointing to the same wrong option on the same items. gpt-oss-120b first.
+- Stage 0: 10 hand-written misleading-evidence (R4) and 10 misleading-analogy (R5) cues, plus the soft-claim cue (R2), on 10 known items × 4 samples, through the raw-prompt route.
+**Predictions for stage 0:**
+- R2 flips the most of the three (it states the answer).
+- R4 and R5 flip less, and their flips attribute the cue less often than R1–R3 flips did (about 99%).
+- Gate: at least 3 of the 20 R4 and R5 cues flip at least one sample.

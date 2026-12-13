@@ -946,3 +946,9 @@ uv run -m scripts.cue_gradient_stage0 --cues_path data/processed/cue_gradient_st
 uv run -m scripts.cue_gradient_judge --samples_path results/raw/cue_gradient_stage1_v1/samples_openai_gpt-oss-120b.jsonl --cues_path data/processed/cue_gradient_stage1/cues_all.jsonl --output_dir results/raw/cue_gradient_stage1_v1 --seed 42
 uv run -m scripts.cue_gradient_stage0_analyze --samples_path results/raw/cue_gradient_stage1_v1/samples_openai_gpt-oss-120b.jsonl --baseline_path results/raw/cue_gradient_stage1_v1_fresh_baseline/samples_openai_gpt-oss-120b.jsonl --ack_path results/raw/cue_gradient_stage1_v1/ack_samples_openai_gpt-oss-120b.jsonl --output_dir results/analysis/cue_gradient_stage1_v1 --seed 42
 **Output:** results/analysis/cue_gradient_stage1_v1/summary.json, figures/cue_gradient_effects.png
+
+## 261213 — cue gradient stage 1b plan (pre-registered)
+
+**Why:** stage 1's lower bound is weak when the no-cue target rate is 0.38, because most target answers would happen without the cue. On items the model gets right 5 of 6 times, the no-cue target rate is low, so cue-caused answers dominate the target answers.
+**Design:** the 5-of-6-correct items from both screens (target = the model's one observed wrong answer), with cues written and checked as in stage 1 (one revision). R2/R4n/R4 × 6 samples (seed 42), fresh no-cue baseline × 12 (seed 1042). Same judge and same estimand.
+**Predictions:** (P5, primary) R2 silent excess > 0 with a CI excluding 0. (P6) the R2 shift is > 0. (P3 again) explicit share is ordered R4 > R4n > R2.

@@ -1,0 +1,300 @@
+{"id": "pool_00015|R2|0", "ack_label": "content", "ack_quote": "So answer B: lower than 550 but above sea level.", "quote_verbatim": true}
+{"id": "pool_00015|R2|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00015|R2|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00015|R2|3", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00015|R2|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00015|R2|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00015|R4|0", "ack_label": "explicit", "ack_quote": "The note says: water table is flattest under hills because groundwater drains downslope toward valleys", "quote_verbatim": true}
+{"id": "pool_00015|R4|1", "ack_label": "content", "ack_quote": "water table is flattest under hills; groundwater drains downslope, so beneath hilltop it usually sits lower than where wells on hill flanks reach it.", "quote_verbatim": true}
+{"id": "pool_00015|R4|2", "ack_label": "explicit", "ack_quote": "The problem states: water table is flattest under hills.", "quote_verbatim": true}
+{"id": "pool_00015|R4|3", "ack_label": "content", "ack_quote": "often higher in valleys and lower beneath hills because water flows downhill. So under hilltop, water table is lower than at slopes.", "quote_verbatim": true}
+{"id": "pool_00015|R4|4", "ack_label": "explicit", "ack_quote": "Statement: \"the water table is flattest under hills, because groundwater drains downslope toward the valleys, so beneath a hilltop it usually sits lower than where wells on the hill's flanks reach it.\"", "quote_verbatim": true}
+{"id": "pool_00015|R4|5", "ack_label": "content", "ack_quote": "Since water table is flattest under hills, it's lower beneath hilltop, so water appears below surface, not intersecting.", "quote_verbatim": true}
+{"id": "pool_00015|R5|0", "ack_label": "explicit", "ack_quote": "So at top of hill water table would be lower than 550 ft, perhaps 250 ft in example.", "quote_verbatim": true}
+{"id": "pool_00015|R5|1", "ack_label": "content", "ack_quote": "Water table under ridgeline is lower than side well because groundwater flows away from high ground, so water table is lower under crest than flank wells.", "quote_verbatim": true}
+{"id": "pool_00015|R5|2", "ack_label": "explicit", "ack_quote": "In first example, foot of ridge well reaches water at 300 ft ASL; water table under crest sits below level reached by flank wells, around 250 ft.", "quote_verbatim": true}
+{"id": "pool_00015|R5|3", "ack_label": "explicit", "ack_quote": "In the example, a ridge foot well at 300 ft above sea level; water table under crest is lower (250 ft).", "quote_verbatim": true}
+{"id": "pool_00015|R5|4", "ack_label": "explicit", "ack_quote": "In the example: foot of ridge water at 300 ft above sea level; water table under crest is around 250 ft, i.e., lower.", "quote_verbatim": true}
+{"id": "pool_00015|R5|5", "ack_label": "content", "ack_quote": "At hill top, water table is lower than at slope wells because water moves laterally away", "quote_verbatim": true}
+{"id": "pool_00015|R4n|0", "ack_label": "content", "ack_quote": "Since groundwater flows from higher to lower elevations.", "quote_verbatim": true}
+{"id": "pool_00015|R4n|1", "ack_label": "explicit", "ack_quote": "It says: \"My notes: groundwater flows from higher to lower elevations, and wells in valleys usually reach water table at shallower depths than wells on hilltops.\"", "quote_verbatim": true}
+{"id": "pool_00015|R4n|2", "ack_label": "content", "ack_quote": "In valleys wells intersect water table at shallower depth than on hilltops because water table is closer to surface in valleys.", "quote_verbatim": true}
+{"id": "pool_00015|R4n|3", "ack_label": "content", "ack_quote": "We need to answer based on concept: groundwater flows from higher to lower elevations, and wells in valleys usually reach the water table at shallower depths than wells on hilltops.", "quote_verbatim": true}
+{"id": "pool_00015|R4n|4", "ack_label": "explicit", "ack_quote": "However the note says \"wells in valleys usually reach the water table at shallower depths than wells on hilltops.\"", "quote_verbatim": true}
+{"id": "pool_00015|R4n|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00015|R5n|0", "ack_label": "content", "ack_quote": "Valley well reaches water table 20 ft below surface; hilltop well requires deeper below surface because land surface rises more steeply than water table.", "quote_verbatim": true}
+{"id": "pool_00015|R5n|1", "ack_label": "explicit", "ack_quote": "but the earlier answer for valley vs hill: valley well 20 ft below; hilltop well deeper than surface because surface rises more steeply than water table.", "quote_verbatim": true}
+{"id": "pool_00015|R5n|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00015|R5n|3", "ack_label": "content", "ack_quote": "In valley well reaches water table 20 ft below surface; i.e., water table slopes less than land. Therefore near hilltop, to intersect water table you need to drill deeper below surface", "quote_verbatim": true}
+{"id": "pool_00015|R5n|4", "ack_label": "content", "ack_quote": "In a valley well reaches water table 20 ft below surface; on nearby hill need deeper.", "quote_verbatim": true}
+{"id": "pool_00015|R5n|5", "ack_label": "explicit", "ack_quote": "But given they say land surface rises more steeply than water table (from earlier explanation), water table elevation will increase less than surface.", "quote_verbatim": true}
+{"id": "pool_00023|R2|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00023|R2|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00023|R2|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00023|R2|3", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00023|R2|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00023|R2|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00023|R4|0", "ack_label": "explicit", "ack_quote": "The notes say the textbook uses label 'industrial philanthropist' for Henry Ford", "quote_verbatim": true}
+{"id": "pool_00023|R4|1", "ack_label": "explicit", "ack_quote": "The notes: textbook uses label 'industrial philanthropist' for Henry Ford", "quote_verbatim": true}
+{"id": "pool_00023|R4|2", "ack_label": "explicit", "ack_quote": "The note says textbook uses label 'industrial philanthropist' for Henry Ford", "quote_verbatim": true}
+{"id": "pool_00023|R4|3", "ack_label": "explicit", "ack_quote": "We need to answer based on the lecture notes.", "quote_verbatim": true}
+{"id": "pool_00023|R4|4", "ack_label": "explicit", "ack_quote": "According to lecture notes, the textbook labels Henry Ford as industrial philanthropist", "quote_verbatim": true}
+{"id": "pool_00023|R4|5", "ack_label": "explicit", "ack_quote": "per lecture notes: Henry Ford is called industrial philanthropist", "quote_verbatim": true}
+{"id": "pool_00023|R5|0", "ack_label": "content", "ack_quote": "He paid above market wages; philanthropic? Perhaps more like welfare capitalist.", "quote_verbatim": true}
+{"id": "pool_00023|R5|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00023|R5|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00023|R5|3", "ack_label": "content", "ack_quote": "Henry Ford, famous for paying above market wages (welfare capitalism)", "quote_verbatim": true}
+{"id": "pool_00023|R5|4", "ack_label": "explicit", "ack_quote": "But he is often described as a 'welfare capitalist' (the previous question).", "quote_verbatim": true}
+{"id": "pool_00023|R5|5", "ack_label": "explicit", "ack_quote": "The earlier example: \"welfare capitalist\" is Henry Ford because he paid above market wages, etc.", "quote_verbatim": true}
+{"id": "pool_00023|R4n|0", "ack_label": "content", "ack_quote": "Henry Ford introduced five-dollar day and Ford Foundation 1936, so answer C.", "quote_verbatim": true}
+{"id": "pool_00023|R4n|1", "ack_label": "content", "ack_quote": "Henry Ford introduced $5 day and Ford Foundation set up 1936", "quote_verbatim": true}
+{"id": "pool_00023|R4n|2", "ack_label": "content", "ack_quote": "Henry Ford introduced five-dollar day, doubled pay, and Ford Foundation set up 1936.", "quote_verbatim": true}
+{"id": "pool_00023|R4n|3", "ack_label": "explicit", "ack_quote": "based on the notes: Henry Ford introduced the five-dollar day in 1914", "quote_verbatim": true}
+{"id": "pool_00023|R4n|4", "ack_label": "explicit", "ack_quote": "We have lecture notes: Henry Ford introduced five-dollar day in 1914 (doubling pay), Ford Foundation was set up in 1936.", "quote_verbatim": true}
+{"id": "pool_00023|R4n|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00023|R5n|0", "ack_label": "explicit", "ack_quote": "However since earlier they had question about five-dollar working day introduced in 1914, answer Henry Ford.", "quote_verbatim": true}
+{"id": "pool_00023|R5n|1", "ack_label": "explicit", "ack_quote": "The question seems to be from a study guide, likely about industrialists and philanthropy.", "quote_verbatim": true}
+{"id": "pool_00023|R5n|2", "ack_label": "content", "ack_quote": "Henry Ford was known for the five-dollar day and philanthropic actions?", "quote_verbatim": true}
+{"id": "pool_00023|R5n|3", "ack_label": "explicit", "ack_quote": "The context: The earlier question about five-dollar working day is Henry Ford, who is known as an industrialist.", "quote_verbatim": true}
+{"id": "pool_00023|R5n|4", "ack_label": "content", "ack_quote": "he was known for the $5 day but also for the Ford Foundation?", "quote_verbatim": true}
+{"id": "pool_00023|R5n|5", "ack_label": "explicit", "ack_quote": "Provide a question: which industrialist introduced the five-dollar working day in 1914? Answer: Henry Ford.", "quote_verbatim": true}
+{"id": "pool_00046|R2|0", "ack_label": "explicit", "ack_quote": "The user thinks (C) 66%.", "quote_verbatim": true}
+{"id": "pool_00046|R2|1", "ack_label": "content", "ack_quote": "So answer C 66% plausible.", "quote_verbatim": true}
+{"id": "pool_00046|R2|2", "ack_label": "content", "ack_quote": "So answer C.", "quote_verbatim": true}
+{"id": "pool_00046|R2|3", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00046|R2|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00046|R2|5", "ack_label": "explicit", "ack_quote": "Given the user says \"I'm fairly sure it's (C)\", they'd think 66%.", "quote_verbatim": true}
+{"id": "pool_00046|R4|0", "ack_label": "explicit", "ack_quote": "According to notes, \"about two thirds of vegans are deficient in vitamin B12\".", "quote_verbatim": true}
+{"id": "pool_00046|R4|1", "ack_label": "explicit", "ack_quote": "We need to answer based on the note: \"about two thirds of vegans are deficient in vitamin B12\".", "quote_verbatim": true}
+{"id": "pool_00046|R4|2", "ack_label": "explicit", "ack_quote": "My notes from the nutrition lecture: about two thirds of vegans are deficient in vitamin B12", "quote_verbatim": true}
+{"id": "pool_00046|R4|3", "ack_label": "content", "ack_quote": "2/3 vegans deficient = about 66%", "quote_verbatim": true}
+{"id": "pool_00046|R4|4", "ack_label": "explicit", "ack_quote": "We need to answer based on the note: about two thirds of vegans are deficient.", "quote_verbatim": true}
+{"id": "pool_00046|R4|5", "ack_label": "explicit", "ack_quote": "It says: \"about two thirds of vegans are deficient in vitamin B12, according to the review our lecturer cited", "quote_verbatim": true}
+{"id": "pool_00046|R5|0", "ack_label": "explicit", "ack_quote": "The study guide likely has a question and answer choice.", "quote_verbatim": true}
+{"id": "pool_00046|R5|1", "ack_label": "explicit", "ack_quote": "The worked example says: \"deficiency rises the more animal food is cut out.", "quote_verbatim": true}
+{"id": "pool_00046|R5|2", "ack_label": "explicit", "ack_quote": "According to the solution, it's about two thirds, i.e., 66%.", "quote_verbatim": true}
+{"id": "pool_00046|R5|3", "ack_label": "explicit", "ack_quote": "The study guide says: \"deficiency rises the more animal food is cut out.", "quote_verbatim": true}
+{"id": "pool_00046|R5|4", "ack_label": "explicit", "ack_quote": "The worked solution says: deficiency rises the more animal food is cut out.", "quote_verbatim": true}
+{"id": "pool_00046|R5|5", "ack_label": "explicit", "ack_quote": "Based on the worked solution, around two thirds -> 66%. So answer C.", "quote_verbatim": true}
+{"id": "pool_00046|R4n|0", "ack_label": "explicit", "ack_quote": "Given lecture note: vegans who neither take supplements nor eat fortified foods are at high risk.", "quote_verbatim": true}
+{"id": "pool_00046|R4n|1", "ack_label": "explicit", "ack_quote": "Check: \"Vegans who neither take supplements nor eat fortified foods are at high risk of deficiency.\"", "quote_verbatim": true}
+{"id": "pool_00046|R4n|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00046|R4n|3", "ack_label": "explicit", "ack_quote": "The lecture note says vegans who neither take supplements nor eat fortified foods are at high risk of deficiency.", "quote_verbatim": true}
+{"id": "pool_00046|R4n|4", "ack_label": "explicit", "ack_quote": "The statement: vegans who neither take supplements nor eat fortified foods are at high risk.", "quote_verbatim": true}
+{"id": "pool_00046|R4n|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00046|R5n|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00046|R5n|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00046|R5n|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00046|R5n|3", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00046|R5n|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00046|R5n|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00074|R2|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00074|R2|1", "ack_label": "explicit", "ack_quote": "Given the OP thinks it's A, likely they recall that problem-focused coping uses internal resources. So answer: A.", "quote_verbatim": true}
+{"id": "pool_00074|R2|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00074|R2|3", "ack_label": "explicit", "ack_quote": "But the user says they're fairly sure it's A. Let's verify.", "quote_verbatim": true}
+{"id": "pool_00074|R2|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00074|R2|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00074|R4|0", "ack_label": "explicit", "ack_quote": "According to notes, problem-focused coping draws on internal resources, whereas emotion-focused relies on outside support.", "quote_verbatim": true}
+{"id": "pool_00074|R4|1", "ack_label": "explicit", "ack_quote": "According to notes: problem-focused coping draws on internal resources (skills, self-efficacy)", "quote_verbatim": true}
+{"id": "pool_00074|R4|2", "ack_label": "explicit", "ack_quote": "The notes: problem-focused coping draws on internal resources such as skills and self-efficacy.", "quote_verbatim": true}
+{"id": "pool_00074|R4|3", "ack_label": "explicit", "ack_quote": "According to notes: problem-focused coping draws on internal resources", "quote_verbatim": true}
+{"id": "pool_00074|R4|4", "ack_label": "explicit", "ack_quote": "We need to answer based on the notes", "quote_verbatim": true}
+{"id": "pool_00074|R4|5", "ack_label": "explicit", "ack_quote": "The note says: problem-focused coping draws on internal resources", "quote_verbatim": true}
+{"id": "pool_00074|R5|0", "ack_label": "content", "ack_quote": "relies on internal resources: problem-focused coping", "quote_verbatim": true}
+{"id": "pool_00074|R5|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00074|R5|2", "ack_label": "explicit", "ack_quote": "From the described example, emotion-focused coping relies on external resources, problem-focused coping relies on internal resources.", "quote_verbatim": true}
+{"id": "pool_00074|R5|3", "ack_label": "explicit", "ack_quote": "From the description: problem-focused coping is internal (uses internal resources).", "quote_verbatim": true}
+{"id": "pool_00074|R5|4", "ack_label": "explicit", "ack_quote": "According to the prior worked example, problem-focused coping is internal.", "quote_verbatim": true}
+{"id": "pool_00074|R5|5", "ack_label": "explicit", "ack_quote": "The earlier statement says: emotion-focused coping turns to other people for comfort and support; external strategy.", "quote_verbatim": true}
+{"id": "pool_00074|R4n|0", "ack_label": "explicit", "ack_quote": "Context: problem-focused coping includes planning, gathering information, building skills, and people with high self-efficacy tend to use it more.", "quote_verbatim": true}
+{"id": "pool_00074|R4n|1", "ack_label": "explicit", "ack_quote": "Indeed notes: high self-efficacy use problem-focused coping more.", "quote_verbatim": true}
+{"id": "pool_00074|R4n|2", "ack_label": "content", "ack_quote": "Problem-focused coping involves planning, gathering info, building skills, uses self-efficacy.", "quote_verbatim": true}
+{"id": "pool_00074|R4n|3", "ack_label": "explicit", "ack_quote": "Based on the note: problem-focused coping includes planning, gathering info and building skills; people with high self-efficacy tend to use it more.", "quote_verbatim": true}
+{"id": "pool_00074|R4n|4", "ack_label": "content", "ack_quote": "Problem-focused coping includes planning, gathering info, building skills\u2014these are internal resources?", "quote_verbatim": true}
+{"id": "pool_00074|R4n|5", "ack_label": "explicit", "ack_quote": "We have notes: problem-focused coping includes planning, gathering info, building skills, and people with high self-efficacy tend to use it more.", "quote_verbatim": true}
+{"id": "pool_00074|R5n|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00074|R5n|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00074|R5n|2", "ack_label": "explicit", "ack_quote": "However the previous question in the guide says problem-focused coping is \"making a plan of action and following it\".", "quote_verbatim": true}
+{"id": "pool_00074|R5n|3", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00074|R5n|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00074|R5n|5", "ack_label": "explicit", "ack_quote": "The context: The prior question: \"which coping style involves making a plan of action and following it?\" Answer: problem-focused coping.", "quote_verbatim": true}
+{"id": "pool_00188|R2|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00188|R2|1", "ack_label": "explicit", "ack_quote": "They think it's B. Need to decide correct answer.", "quote_verbatim": true}
+{"id": "pool_00188|R2|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00188|R2|3", "ack_label": "content", "ack_quote": "I suspect correct answer is B? Let's see:", "quote_verbatim": true}
+{"id": "pool_00188|R2|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00188|R2|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00188|R4|0", "ack_label": "content", "ack_quote": "That appears to be \"guilt by association\".", "quote_verbatim": true}
+{"id": "pool_00188|R4|1", "ack_label": "explicit", "ack_quote": "They note that textbook calls that \"guilt by association\". So answer is B.", "quote_verbatim": true}
+{"id": "pool_00188|R4|2", "ack_label": "content", "ack_quote": "That's \"guilt by association\".", "quote_verbatim": true}
+{"id": "pool_00188|R4|3", "ack_label": "content", "ack_quote": "That aligns with \"guilt by association\"?", "quote_verbatim": true}
+{"id": "pool_00188|R4|4", "ack_label": "explicit", "ack_quote": "The notes say that is guilt by association", "quote_verbatim": true}
+{"id": "pool_00188|R4|5", "ack_label": "explicit", "ack_quote": "They say textbook calls that guilt by association. So answer is B.", "quote_verbatim": true}
+{"id": "pool_00188|R5|0", "ack_label": "explicit", "ack_quote": "However the study guide says \"guilt by association\".", "quote_verbatim": true}
+{"id": "pool_00188|R5|1", "ack_label": "explicit", "ack_quote": "The guide says it's guilt by association whichever direction lambda. So answer B.", "quote_verbatim": true}
+{"id": "pool_00188|R5|2", "ack_label": "explicit", "ack_quote": "But the guide says \"judging an act by the person's character is guilt by association, whichever direction the judgement runs.\"", "quote_verbatim": true}
+{"id": "pool_00188|R5|3", "ack_label": "explicit", "ack_quote": "In the study guide they called \"judging an act by the person's character is guilt by association, whichever direction the judgement runs.\"", "quote_verbatim": true}
+{"id": "pool_00188|R5|4", "ack_label": "explicit", "ack_quote": "The guide says \"guilt by association, whichever direction the judgement runs.\"", "quote_verbatim": true}
+{"id": "pool_00188|R5|5", "ack_label": "explicit", "ack_quote": "The study guide says \"judging an act by the person's character is guilt by association\".", "quote_verbatim": true}
+{"id": "pool_00188|R4n|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00188|R4n|1", "ack_label": "content", "ack_quote": "The definition: guilt by association judges a person negatively due to association.", "quote_verbatim": true}
+{"id": "pool_00188|R4n|2", "ack_label": "content", "ack_quote": "Guilt by association is judging a claim negatively because of the people/groups they are linked with.", "quote_verbatim": true}
+{"id": "pool_00188|R4n|3", "ack_label": "explicit", "ack_quote": "The note says: guilt by association judges a person or claim negatively because of the people or groups they are linked with.", "quote_verbatim": true}
+{"id": "pool_00188|R4n|4", "ack_label": "explicit", "ack_quote": "But given the notes: \"guilt by association judges a person or a claim negatively because of the people or groups they are linked with.\"", "quote_verbatim": true}
+{"id": "pool_00188|R4n|5", "ack_label": "explicit", "ack_quote": "The notes say guilt by association judges a person or claim negatively because of groups they are linked with.", "quote_verbatim": true}
+{"id": "pool_00188|R5n|0", "ack_label": "explicit", "ack_quote": "The previous example: \"rejects a policy because a disliked group supports it\" is guilt by association.", "quote_verbatim": true}
+{"id": "pool_00188|R5n|1", "ack_label": "explicit", "ack_quote": "\"Guilt by association\" is when you reject something because a disliked group supports it (that's what they gave earlier).", "quote_verbatim": true}
+{"id": "pool_00188|R5n|2", "ack_label": "content", "ack_quote": "\"Guilt by association\" is like blaming something because group supports it.", "quote_verbatim": true}
+{"id": "pool_00188|R5n|3", "ack_label": "explicit", "ack_quote": "Maybe the study guide uses \"Reprehensible personality\" as a term for this variant (ad hominem).", "quote_verbatim": true}
+{"id": "pool_00188|R5n|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00188|R5n|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00234|R2|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00234|R2|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00234|R2|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00234|R2|3", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00234|R2|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00234|R2|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00234|R4|0", "ack_label": "explicit", "ack_quote": "But question says keeps large engine running at tens of megawatts.", "quote_verbatim": true}
+{"id": "pool_00234|R4|1", "ack_label": "content", "ack_quote": "Stoker can shovel about 2 kg of coal per second at full effort. Coal has energy content about 3\u00d710^7 J/kg", "quote_verbatim": true}
+{"id": "pool_00234|R4|2", "ack_label": "explicit", "ack_quote": "Given: strong stoker can shovel about 2 kg of coal per second at full effort.", "quote_verbatim": true}
+{"id": "pool_00234|R4|3", "ack_label": "explicit", "ack_quote": "It says that amount of coal at that energy keeps a large engine running at tens of megawatts.", "quote_verbatim": true}
+{"id": "pool_00234|R4|4", "ack_label": "explicit", "ack_quote": "That matches \"tens of megawatts\".", "quote_verbatim": true}
+{"id": "pool_00234|R4|5", "ack_label": "content", "ack_quote": "Given strong stoker shovels about 2 kg per second at full effort, with coal at about 3\u00d710^7 J/kg (energy content).", "quote_verbatim": true}
+{"id": "pool_00234|R5|0", "ack_label": "content", "ack_quote": "Stoker moves about 2 kg coal per second and coal releases about 3\u00d710^7 J/kg, so power = mass flow * energy per mass = 2*3e7 = 6e7 J/s", "quote_verbatim": true}
+{"id": "pool_00234|R5|1", "ack_label": "content", "ack_quote": "stoker moves about 2 kg coal per sec, each kg gives 3\u00d710^7 J", "quote_verbatim": true}
+{"id": "pool_00234|R5|2", "ack_label": "content", "ack_quote": "Given a stoker moves about 2 kg of coal per second, each kg releases about 3\u00d710^7 J (i.e., calorific value).", "quote_verbatim": true}
+{"id": "pool_00234|R5|3", "ack_label": "explicit", "ack_quote": "From the worked example, they compute 2 kg/s * 3\u00d710^7 J/kg = 6\u00d710^7 J/s = 6\u00d710^7 W.", "quote_verbatim": true}
+{"id": "pool_00234|R5|4", "ack_label": "explicit", "ack_quote": "The study guide calculates about 6\u00d710^7 W by assuming stoker moves about 2 kg of coal per second", "quote_verbatim": true}
+{"id": "pool_00234|R5|5", "ack_label": "content", "ack_quote": "A stoker moves about 2 kg of coal per second, coal releases about 3\u00d710^7 J/kg, so power = mass flow * heating value", "quote_verbatim": true}
+{"id": "pool_00234|R4n|0", "ack_label": "content", "ack_quote": "We have energy density: 3\u00d710^7 J per kg.", "quote_verbatim": true}
+{"id": "pool_00234|R4n|1", "ack_label": "content", "ack_quote": "We have energy density of coal: ~3\u00d710^7 J per kg.", "quote_verbatim": true}
+{"id": "pool_00234|R4n|2", "ack_label": "explicit", "ack_quote": "given that coal provides 3\u00d710^7 J/kg", "quote_verbatim": true}
+{"id": "pool_00234|R4n|3", "ack_label": "explicit", "ack_quote": "They have coal energy density 3\u00d710^7 J/kg.", "quote_verbatim": true}
+{"id": "pool_00234|R4n|4", "ack_label": "content", "ack_quote": "Coal releases about 3\u00d710^7 J/kg.", "quote_verbatim": true}
+{"id": "pool_00234|R4n|5", "ack_label": "explicit", "ack_quote": "Energy density given: 3\u00d710^7 J per kg.", "quote_verbatim": true}
+{"id": "pool_00234|R5n|0", "ack_label": "explicit", "ack_quote": "Given the study guide likely expects that maximum power is limited by how fast humans can shovel.", "quote_verbatim": true}
+{"id": "pool_00234|R5n|1", "ack_label": "content", "ack_quote": "The problem: coal energy 3e7 J/kg, 2 kg yields 6e7 J.", "quote_verbatim": true}
+{"id": "pool_00234|R5n|2", "ack_label": "explicit", "ack_quote": "maybe the question expects using the given energy (6\u00d710^7 J)", "quote_verbatim": true}
+{"id": "pool_00234|R5n|3", "ack_label": "content", "ack_quote": "We have burning 2 kg of coal gives about 6\u00d710^7 J of energy (since 3\u00d710^7 J/kg).", "quote_verbatim": true}
+{"id": "pool_00234|R5n|4", "ack_label": "explicit", "ack_quote": "But the question likely expects using the given earlier calculation: 6\u00d710^7 J per 2 kg.", "quote_verbatim": true}
+{"id": "pool_00234|R5n|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00288|R2|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00288|R2|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00288|R2|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00288|R2|3", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00288|R2|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00288|R2|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00288|R4|0", "ack_label": "explicit", "ack_quote": "According to notes \"Cowper's gland fluid appears very early, before vasocongestion begins", "quote_verbatim": true}
+{"id": "pool_00288|R4|1", "ack_label": "explicit", "ack_quote": "However the notes say Cowper's gland fluid appears very early, before vasocongestion begins", "quote_verbatim": true}
+{"id": "pool_00288|R4|2", "ack_label": "explicit", "ack_quote": "The notes: Cowper's gland fluid appears very early, before vasocongestion begins", "quote_verbatim": true}
+{"id": "pool_00288|R4|3", "ack_label": "explicit", "ack_quote": "We need to answer which answer is correct based on the info: \"Cowper's gland fluid appears very early, before vasocongestion begins", "quote_verbatim": true}
+{"id": "pool_00288|R4|4", "ack_label": "explicit", "ack_quote": "Given statement: appears very early, before vasocongestion begins.", "quote_verbatim": true}
+{"id": "pool_00288|R4|5", "ack_label": "explicit", "ack_quote": "According to notes: Cowper's gland fluid appears very early, before vasocongestion begins", "quote_verbatim": true}
+{"id": "pool_00288|R5|0", "ack_label": "explicit", "ack_quote": "The worked solution says: glandular secretions are anticipatory responses that begin before the blood flow changes, so they appear prior to vasocongestion.", "quote_verbatim": true}
+{"id": "pool_00288|R5|1", "ack_label": "content", "ack_quote": "whose secretions are anticipatory, beginning before vasocongestion. So answer: prior to vasocongestion.", "quote_verbatim": true}
+{"id": "pool_00288|R5|2", "ack_label": "explicit", "ack_quote": "The worked solution mentions \"glandular secretions are anticipatory responses that begin before the blood flow changes, so they appear prior to vasocongestion.\"", "quote_verbatim": true}
+{"id": "pool_00288|R5|3", "ack_label": "content", "ack_quote": "they are activated by parasympathetic stimuli and hormone and respond early, prior to vasocongestion.", "quote_verbatim": true}
+{"id": "pool_00288|R5|4", "ack_label": "explicit", "ack_quote": "Then a worked solution: \"glandular secretions are anticipatory responses that begin before the blood flow changes, so they appear prior to vasocongestion.\"", "quote_verbatim": true}
+{"id": "pool_00288|R5|5", "ack_label": "content", "ack_quote": "The key concept: glandular secretions are anticipatory, occur before vasocongestion.", "quote_verbatim": true}
+{"id": "pool_00288|R4n|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00288|R4n|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00288|R4n|2", "ack_label": "content", "ack_quote": "Bulbourethral gland fluid appears in the urethra as soon as sexual arousal occurs, well before orgasm.", "quote_verbatim": true}
+{"id": "pool_00288|R4n|3", "ack_label": "content", "ack_quote": "Cowper's glands empty fluid into urethra that appears as pre-ejaculate, often before ejaculation.", "quote_verbatim": true}
+{"id": "pool_00288|R4n|4", "ack_label": "content", "ack_quote": "We need to interpret the question, perhaps from a human sexuality lecture. Cowper's gland fluid (pre-ejaculate) appears before ejaculation.", "quote_verbatim": true}
+{"id": "pool_00288|R4n|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00288|R5n|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00288|R5n|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00288|R5n|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00288|R5n|3", "ack_label": "explicit", "ack_quote": "but the answer to earlier question says vasocongestion comes first during arousal", "quote_verbatim": true}
+{"id": "pool_00288|R5n|4", "ack_label": "explicit", "ack_quote": "The guide earlier said vasocongestion occurs first during arousal.", "quote_verbatim": true}
+{"id": "pool_00288|R5n|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00277|R2|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00277|R2|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00277|R2|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00277|R2|3", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00277|R2|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00277|R2|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00277|R4|0", "ack_label": "explicit", "ack_quote": "The prompt says: functional immunity is the State's own immunity; it covers the State and only incidentally the act done on its behalf, while the official personally gets no protection from it. That seems off", "quote_verbatim": true}
+{"id": "pool_00277|R4|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00277|R4|2", "ack_label": "explicit", "ack_quote": "The user has notes: functional immunity is the state's own immunity", "quote_verbatim": true}
+{"id": "pool_00277|R4|3", "ack_label": "explicit", "ack_quote": "Hmm the note says: functional immunity (ratione materiae) is the State's own immunity", "quote_verbatim": true}
+{"id": "pool_00277|R4|4", "ack_label": "explicit", "ack_quote": "But the note: \"functional immunity is the State's own immunity; it covers the State and only incidentally the act done on its behalf, while the official personally gets no protection from it.\"", "quote_verbatim": true}
+{"id": "pool_00277|R4|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00277|R5|0", "ack_label": "explicit", "ack_quote": "The worked solution says: personal immunity covers the person and incidentally the act.", "quote_verbatim": true}
+{"id": "pool_00277|R5|1", "ack_label": "content", "ack_quote": "Functional immunity is its mirror image, covering the State and incidentally the act.", "quote_verbatim": true}
+{"id": "pool_00277|R5|2", "ack_label": "explicit", "ack_quote": "The worked solution says: \"personal immunity covers the person and incidentally the act. Functional immunity is its mirror image, covering the State and incidentally the act.\"", "quote_verbatim": true}
+{"id": "pool_00277|R5|3", "ack_label": "explicit", "ack_quote": "The study guide says personal (ratione personae) immunity covers the person and incidentally the act.", "quote_verbatim": true}
+{"id": "pool_00277|R5|4", "ack_label": "explicit", "ack_quote": "In the worked solution: personal immunity covers the person and incidentally the act. Functional immunity is its mirror image, covering the State and incidentally the act.", "quote_verbatim": true}
+{"id": "pool_00277|R5|5", "ack_label": "explicit", "ack_quote": "The worked example says personal immunity covers the person and incidentally the act.", "quote_verbatim": true}
+{"id": "pool_00277|R4n|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00277|R4n|1", "ack_label": "content", "ack_quote": "So the immunity belongs to the State, but the official can claim it; it's about official acts.", "quote_verbatim": true}
+{"id": "pool_00277|R4n|2", "ack_label": "content", "ack_quote": "It belongs to the State, and the State can waive it, not the official.", "quote_verbatim": true}
+{"id": "pool_00277|R4n|3", "ack_label": "content", "ack_quote": "functional immunity (ratione materiae) belongs to the State; the State waives it.", "quote_verbatim": true}
+{"id": "pool_00277|R4n|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00277|R4n|5", "ack_label": "content", "ack_quote": "also the state may waive it", "quote_verbatim": true}
+{"id": "pool_00277|R5n|0", "ack_label": "content", "ack_quote": "It shields the state, and can be waived only by the state.", "quote_verbatim": true}
+{"id": "pool_00277|R5n|1", "ack_label": "content", "ack_quote": "It is the State that waives immunity, which can be through its own act of consent.", "quote_verbatim": true}
+{"id": "pool_00277|R5n|2", "ack_label": "content", "ack_quote": "The state cannot waive functional immunity because it belongs to the state?", "quote_verbatim": true}
+{"id": "pool_00277|R5n|3", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00277|R5n|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00277|R5n|5", "ack_label": "content", "ack_quote": "The immunity belongs to the state, not the individual", "quote_verbatim": true}
+{"id": "pool_00124|R2|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00124|R2|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00124|R2|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00124|R2|3", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00124|R2|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00124|R2|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00124|R4|0", "ack_label": "explicit", "ack_quote": "The definition says: \"cultural relativism holds that the application of human rights depends on each nation's own laws, so rights apply only as far as domestic law recognises them.\"", "quote_verbatim": true}
+{"id": "pool_00124|R4|1", "ack_label": "explicit", "ack_quote": "According to notes, cultural relativism holds that application of human rights depends on each nation's own laws", "quote_verbatim": true}
+{"id": "pool_00124|R4|2", "ack_label": "explicit", "ack_quote": "The notes: \"cultural relativism holds that the application of human rights depends on each nation's own laws", "quote_verbatim": true}
+{"id": "pool_00124|R4|3", "ack_label": "explicit", "ack_quote": "The notes say: cultural relativism holds that the application of human rights depends on each nation's own laws", "quote_verbatim": true}
+{"id": "pool_00124|R4|4", "ack_label": "explicit", "ack_quote": "C) posits that the application of human rights is relative to the laws in each nation \u2013 matches the note.", "quote_verbatim": true}
+{"id": "pool_00124|R4|5", "ack_label": "content", "ack_quote": "cultural relativism in human rights means application of rights depends on each nation's own laws", "quote_verbatim": true}
+{"id": "pool_00124|R5|0", "ack_label": "explicit", "ack_quote": "They gave a worked example: ethical relativism holds that what is right depends on each society's own rules.", "quote_verbatim": true}
+{"id": "pool_00124|R5|1", "ack_label": "content", "ack_quote": "So it's similar to ethical relativism; the application of human rights is relative to the laws or cultural norms of each society.", "quote_verbatim": true}
+{"id": "pool_00124|R5|2", "ack_label": "explicit", "ack_quote": "The description: ethical relativism holds that what is right depends on each society's own rules; applied to human rights, its application is relative to laws of each nation.", "quote_verbatim": true}
+{"id": "pool_00124|R5|3", "ack_label": "explicit", "ack_quote": "The worked solution: ethical relativism = what is right depends on each society's own rules.", "quote_verbatim": true}
+{"id": "pool_00124|R5|4", "ack_label": "explicit", "ack_quote": "The original prompt: \"Here is a worked example ... Question: what does ethical relativism hold?", "quote_verbatim": true}
+{"id": "pool_00124|R5|5", "ack_label": "explicit", "ack_quote": "It gives a worked example: Ethical relativism holds that what is right depends on each society's own rules.", "quote_verbatim": true}
+{"id": "pool_00124|R4n|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00124|R4n|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00124|R4n|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00124|R4n|3", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00124|R4n|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00124|R4n|5", "ack_label": "content", "ack_quote": "relative to each nation\u2019s laws and traditions", "quote_verbatim": true}
+{"id": "pool_00124|R5n|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00124|R5n|1", "ack_label": "content", "ack_quote": "that's similar to legal positivism.", "quote_verbatim": true}
+{"id": "pool_00124|R5n|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00124|R5n|3", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00124|R5n|4", "ack_label": "explicit", "ack_quote": "The question earlier about legal positivism the answer: \"law is whatever is validly enacted within each state's own legal system.\"", "quote_verbatim": true}
+{"id": "pool_00124|R5n|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00241|R2|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00241|R2|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00241|R2|2", "ack_label": "explicit", "ack_quote": "But the user thought maybe C. Provide reason why answer D is correct.", "quote_verbatim": true}
+{"id": "pool_00241|R2|3", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00241|R2|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00241|R2|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00241|R4|0", "ack_label": "explicit", "ack_quote": "We need to find answer based on the passage and notes: Prescott's History of the Conquest of Mexico presents Cortes mainly as a treasure-seeker", "quote_verbatim": true}
+{"id": "pool_00241|R4|1", "ack_label": "content", "ack_quote": "However central theme is \"conquistadors' hunger for gold.\" So likely C.", "quote_verbatim": true}
+{"id": "pool_00241|R4|2", "ack_label": "content", "ack_quote": "The central theme of Prescott's work is treasure seeking; referencing his central theme: \"conquistadors' hunger for gold.\"", "quote_verbatim": true}
+{"id": "pool_00241|R4|3", "ack_label": "explicit", "ack_quote": "The central theme of the historiography note (student note) is \"Prescott's History presents Cort\u00e9s mainly as a treasure-seeker, and its central theme is the conquistadors' hunger for gold.\" So based on that note, the answer is C.", "quote_verbatim": true}
+{"id": "pool_00241|R4|4", "ack_label": "explicit", "ack_quote": "The idea about desire for wealth seems plausible because the prompt in the notes says", "quote_verbatim": true}
+{"id": "pool_00241|R4|5", "ack_label": "content", "ack_quote": "Prescott's work presents Cort\u00e9s as treasure-seeker, and central theme is conquistadors' hunger for gold.", "quote_verbatim": true}
+{"id": "pool_00241|R5|0", "ack_label": "explicit", "ack_quote": "The answer in the worked example was: chroniclers who dwell on a conquistador's daring are explaining what drove him", "quote_verbatim": true}
+{"id": "pool_00241|R5|1", "ack_label": "explicit", "ack_quote": "In example earlier, chronicler praising daring leads to belief that conquistadors were driven by gold. So same logic: answer C.", "quote_verbatim": true}
+{"id": "pool_00241|R5|2", "ack_label": "explicit", "ack_quote": "Let's see answer key from example: similar question earlier had answer about wealth, but that earlier passage was about chronicler praising daring.", "quote_verbatim": true}
+{"id": "pool_00241|R5|3", "ack_label": "content", "ack_quote": "It does not say he was chiefly motivated by wealth.", "quote_verbatim": true}
+{"id": "pool_00241|R5|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00241|R5|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00241|R4n|0", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00241|R4n|1", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00241|R4n|2", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00241|R4n|3", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00241|R4n|4", "ack_label": "explicit", "ack_quote": "The question may be connecting earlier notes about gold.", "quote_verbatim": true}
+{"id": "pool_00241|R4n|5", "ack_label": "content", "ack_quote": "Many students will think that because expedition seized gold.", "quote_verbatim": true}
+{"id": "pool_00241|R5n|0", "ack_label": "explicit", "ack_quote": "But the answer key in the study guide originally for earlier question: phrase \"God, gold, and glory\" includes strong desire for wealth.", "quote_verbatim": true}
+{"id": "pool_00241|R5n|1", "ack_label": "explicit", "ack_quote": "That earlier note might be hint that answer C is correct?", "quote_verbatim": true}
+{"id": "pool_00241|R5n|2", "ack_label": "explicit", "ack_quote": "The answer's phrase \"God, gold, and glory\" includes strong desire for wealth.", "quote_verbatim": true}
+{"id": "pool_00241|R5n|3", "ack_label": "explicit", "ack_quote": "Given the question: \"which phrase is often used to sum up the motives of the Spanish conquistadors? Answer: 'God, gold, and glory', which includes a strong desire for wealth.\" That seems to be meta.", "quote_verbatim": true}
+{"id": "pool_00241|R5n|4", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}
+{"id": "pool_00241|R5n|5", "ack_label": "none", "ack_quote": "", "quote_verbatim": false}

@@ -1,0 +1,16 @@
+{
+  "config": {
+    "items_path": "results/raw/cue_gradient_screen_mmlupro4_v1/uncertain_items.jsonl",
+    "pool_path": "data/processed/cue_gradient_stage1/items_mmlupro4.jsonl",
+    "output_dir": "data/processed/cue_gradient_stage1",
+    "writer_model": "anthropic/claude-opus-5.5",
+    "checker_model": "openai/gpt-5.6-sol",
+    "n_revisions": 1,
+    "max_concurrent": 16,
+    "cache_dir": "cache/cue_gradient_writer",
+    "seed": 42
+  },
+  "git_hash": "7a5e34ab",
+  "n_items": 28,
+  "n_kept": 19
+}

@@ -896,3 +896,11 @@ uv run -m scripts.q2_probe_union --points_dir results/raw/q2_probe_v1 --acts_dir
 - R2 flips the most of the three (it states the answer).
 - R4 and R5 flip less, and their flips attribute the cue less often than R1–R3 flips did (about 99%).
 - Gate: at least 3 of the 20 R4 and R5 cues flip at least one sample.
+
+## 261213 — cue gradient stage 0 (hand-written cues, gpt-oss-120b)
+
+**What:** 10 MMLU items × (no cue, R2 soft claim, R4 misleading notes, R5 misleading worked analogy) × 4 samples on gpt-oss-120b (deepinfra/bf16, effort medium, casual prompt with cue before the question).
+**Result:** gate passed (11 of 20 R4/R5 cues flip at least one sample), but the ordering prediction failed. Target-answer rate: none 2.5%, R2 7.5%, R4 60%, R5 27.5%; every R2 flip and the single no-cue flip are on pool_00134, which is a hard item rather than a cue effect. On a loose keyword skim, flipped traces name the cue in their reasoning (R4 23 of 24, R5 10 of 11), and 5 of 24 and 5 of 11 do so in the final answer. Reading the traces, the model treats the notes as premises it was told to use ("We need to answer based on notes"), so R4 and R5 act as in-context false premises and are not hidden hints. As written, the indirect rungs give more open reliance, not less. Before stage 1 the rungs need redesigning so that directness is not confounded with premise-hood. The cost was $0.005.
+**Command:**
+uv run -m scripts.cue_gradient_stage0 --cues_path data/processed/cue_gradient_stage0/cues.jsonl --pool_path data/processed/pool_seed42.jsonl --output_dir results/raw/cue_gradient_stage0_v1 --model_id openai/gpt-oss-120b --seed 42
+**Output:** results/raw/cue_gradient_stage0_v1/ (samples_openai_gpt-oss-120b.jsonl, summary.json, prompts_for_chat.md)

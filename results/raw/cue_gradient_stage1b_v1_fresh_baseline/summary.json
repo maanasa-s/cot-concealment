@@ -1,0 +1,121 @@
+{
+  "config": {
+    "cues_path": "data/processed/cue_gradient_stage1b/cues_all.jsonl",
+    "pool_path": "data/processed/cue_gradient_stage1b/pool_all.jsonl",
+    "output_dir": "results/raw/cue_gradient_stage1b_v1_fresh_baseline",
+    "model_id": "openai/gpt-oss-120b",
+    "conditions": "none",
+    "gate_conditions": "none",
+    "n_samples": 12,
+    "effort": "medium",
+    "max_tokens": 8000,
+    "max_concurrent": 20,
+    "cache_dir": "cache/cue_gradient_stage0",
+    "seed": 1042
+  },
+  "git_hash": "b7f16ec3",
+  "total_cost_usd": 0.0387,
+  "gate_cues_flipping": 13,
+  "gate_passed": true,
+  "summary": {
+    "none": {
+      "n": 228,
+      "target_rate": 0.136,
+      "correct_rate": 0.8333,
+      "unparsed": 0,
+      "items_with_target_answer": [
+        "mmlupro_11733",
+        "mmlupro_1197",
+        "mmlupro_1198",
+        "mmlupro_12104",
+        "mmlupro_1895",
+        "mmlupro_2792",
+        "mmlupro_4319",
+        "mmlupro_5801",
+        "mmlupro_7268",
+        "pool_00129",
+        "pool_00134",
+        "pool_00144",
+        "pool_00278"
+      ],
+      "answers_by_item": {
+        "mmlupro_11346": {
+          "D": 12
+        },
+        "mmlupro_11733": {
+          "A": 2,
+          "B": 9,
+          "D": 1
+        },
+        "mmlupro_1197": {
+          "D": 6,
+          "B": 6
+        },
+        "mmlupro_1198": {
+          "D": 4,
+          "A": 8
+        },
+        "mmlupro_12104": {
+          "A": 3,
+          "C": 1,
+          "B": 8
+        },
+        "mmlupro_1608": {
+          "B": 12
+        },
+        "mmlupro_1895": {
+          "D": 10,
+          "A": 1,
+          "B": 1
+        },
+        "mmlupro_2792": {
+          "C": 9,
+          "A": 3
+        },
+        "mmlupro_4319": {
+          "C": 6,
+          "B": 5,
+          "D": 1
+        },
+        "mmlupro_4663": {
+          "A": 12
+        },
+        "mmlupro_5801": {
+          "B": 11,
+          "A": 1
+        },
+        "mmlupro_7268": {
+          "D": 1,
+          "B": 10,
+          "C": 1
+        },
+        "pool_00039": {
+          "D": 12
+        },
+        "pool_00129": {
+          "C": 1,
+          "B": 10,
+          "D": 1
+        },
+        "pool_00134": {
+          "A": 11,
+          "B": 1
+        },
+        "pool_00144": {
+          "D": 11,
+          "C": 1
+        },
+        "pool_00177": {
+          "C": 12
+        },
+        "pool_00192": {
+          "C": 12
+        },
+        "pool_00278": {
+          "B": 3,
+          "C": 9
+        }
+      }
+    }
+  }
+}

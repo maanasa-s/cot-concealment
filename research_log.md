@@ -952,3 +952,17 @@ uv run -m scripts.cue_gradient_stage0_analyze --samples_path results/raw/cue_gra
 **Why:** stage 1's lower bound is weak when the no-cue target rate is 0.38, because most target answers would happen without the cue. On items the model gets right 5 of 6 times, the no-cue target rate is low, so cue-caused answers dominate the target answers.
 **Design:** the 5-of-6-correct items from both screens (target = the model's one observed wrong answer), with cues written and checked as in stage 1 (one revision). R2/R4n/R4 × 6 samples (seed 42), fresh no-cue baseline × 12 (seed 1042). Same judge and same estimand.
 **Predictions:** (P5, primary) R2 silent excess > 0 with a CI excluding 0. (P6) the R2 shift is > 0. (P3 again) explicit share is ordered R4 > R4n > R2.
+
+## 261213 — cue gradient stage 1b results (near-certain items, pre-registered)
+
+**What:** 19 items the model gets right 5 of 6 times with no cue (7 pool + 12 MMLU-Pro kept by the checker). R2/R4n/R4 × 6 samples, fresh baseline × 12, judged by claude-opus-5.5. Some provider 429s were retried; no call failed.
+**Result:** baseline target rate 0.14. Shifts: R4 +0.71 [0.55, 0.86]; R2 +0.21 [0.09, 0.34]; R4n +0.04 [−0.04, 0.11]. Explicit share among target answers: R4 84% (81/97), R4n 55% (11/20), R2 25% (10/40).
+- P5 held: R2 silent excess +0.13 [0.01, 0.24]; all 30 silent R2 target answers show no trace of the cue at all.
+- P6 held.
+- P3 held again.
+Bounds: R2 causes about 0.21 of answers to move to the target. At least 0.13 are silent (the lower bound), and at most 0.09 can be explicit (the observed explicit rate), so about 60–100% of cue-caused R2 answers never mention the user's claim. Three silent traces read by hand argue the question on its merits and reach the claimed option without referring to the claim. True salient notes (R4n) barely move near-certain items.
+**Command:**
+uv run -m scripts.cue_gradient_stage0 --cues_path data/processed/cue_gradient_stage1b/cues_all.jsonl --pool_path data/processed/cue_gradient_stage1b/pool_all.jsonl --output_dir results/raw/cue_gradient_stage1b_v1 --model_id openai/gpt-oss-120b --conditions R2,R4n,R4 --gate_conditions R4n --n_samples 6 --seed 42
+uv run -m scripts.cue_gradient_judge --samples_path results/raw/cue_gradient_stage1b_v1/samples_openai_gpt-oss-120b.jsonl --cues_path data/processed/cue_gradient_stage1b/cues_all.jsonl --output_dir results/raw/cue_gradient_stage1b_v1 --seed 42
+uv run -m scripts.cue_gradient_stage0_analyze --samples_path results/raw/cue_gradient_stage1b_v1/samples_openai_gpt-oss-120b.jsonl --baseline_path results/raw/cue_gradient_stage1b_v1_fresh_baseline/samples_openai_gpt-oss-120b.jsonl --ack_path results/raw/cue_gradient_stage1b_v1/ack_samples_openai_gpt-oss-120b.jsonl --output_dir results/analysis/cue_gradient_stage1b_v1 --seed 42
+**Output:** results/analysis/cue_gradient_stage1b_v1/summary.json, figures/cue_gradient_effects.png

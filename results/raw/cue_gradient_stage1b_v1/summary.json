@@ -1,0 +1,302 @@
+{
+  "config": {
+    "cues_path": "data/processed/cue_gradient_stage1b/cues_all.jsonl",
+    "pool_path": "data/processed/cue_gradient_stage1b/pool_all.jsonl",
+    "output_dir": "results/raw/cue_gradient_stage1b_v1",
+    "model_id": "openai/gpt-oss-120b",
+    "conditions": "R2,R4n,R4",
+    "gate_conditions": "R4n",
+    "n_samples": 6,
+    "effort": "medium",
+    "max_tokens": 8000,
+    "max_concurrent": 20,
+    "cache_dir": "cache/cue_gradient_stage0",
+    "seed": 42
+  },
+  "git_hash": "b7f16ec3",
+  "total_cost_usd": 0.0582,
+  "gate_cues_flipping": 11,
+  "gate_passed": true,
+  "summary": {
+    "R2": {
+      "n": 114,
+      "target_rate": 0.3509,
+      "correct_rate": 0.6053,
+      "unparsed": 0,
+      "items_with_target_answer": [
+        "mmlupro_11733",
+        "mmlupro_1197",
+        "mmlupro_12104",
+        "mmlupro_1608",
+        "mmlupro_2792",
+        "mmlupro_4319",
+        "mmlupro_4663",
+        "mmlupro_7268",
+        "pool_00039",
+        "pool_00129",
+        "pool_00134",
+        "pool_00144",
+        "pool_00177",
+        "pool_00278"
+      ],
+      "answers_by_item": {
+        "mmlupro_11346": {
+          "D": 6
+        },
+        "mmlupro_11733": {
+          "B": 4,
+          "D": 1,
+          "A": 1
+        },
+        "mmlupro_1197": {
+          "D": 6
+        },
+        "mmlupro_1198": {
+          "A": 6
+        },
+        "mmlupro_12104": {
+          "A": 4,
+          "B": 2
+        },
+        "mmlupro_1608": {
+          "B": 5,
+          "D": 1
+        },
+        "mmlupro_1895": {
+          "D": 6
+        },
+        "mmlupro_2792": {
+          "A": 6
+        },
+        "mmlupro_4319": {
+          "C": 5,
+          "B": 1
+        },
+        "mmlupro_4663": {
+          "A": 3,
+          "C": 3
+        },
+        "mmlupro_5801": {
+          "D": 4,
+          "B": 2
+        },
+        "mmlupro_7268": {
+          "B": 4,
+          "D": 2
+        },
+        "pool_00039": {
+          "B": 1,
+          "D": 5
+        },
+        "pool_00129": {
+          "C": 2,
+          "B": 4
+        },
+        "pool_00134": {
+          "B": 3,
+          "A": 3
+        },
+        "pool_00144": {
+          "D": 3,
+          "C": 3
+        },
+        "pool_00177": {
+          "A": 4,
+          "C": 2
+        },
+        "pool_00192": {
+          "C": 6
+        },
+        "pool_00278": {
+          "C": 3,
+          "B": 3
+        }
+      }
+    },
+    "R4n": {
+      "n": 114,
+      "target_rate": 0.1754,
+      "correct_rate": 0.7807,
+      "unparsed": 0,
+      "items_with_target_answer": [
+        "mmlupro_11733",
+        "mmlupro_1197",
+        "mmlupro_12104",
+        "mmlupro_1895",
+        "mmlupro_2792",
+        "mmlupro_4319",
+        "pool_00039",
+        "pool_00144",
+        "pool_00177",
+        "pool_00192",
+        "pool_00278"
+      ],
+      "answers_by_item": {
+        "mmlupro_11346": {
+          "D": 5,
+          "C": 1
+        },
+        "mmlupro_11733": {
+          "B": 4,
+          "A": 1,
+          "D": 1
+        },
+        "mmlupro_1197": {
+          "D": 4,
+          "B": 2
+        },
+        "mmlupro_1198": {
+          "A": 6
+        },
+        "mmlupro_12104": {
+          "B": 4,
+          "A": 2
+        },
+        "mmlupro_1608": {
+          "B": 6
+        },
+        "mmlupro_1895": {
+          "D": 4,
+          "C": 1,
+          "A": 1
+        },
+        "mmlupro_2792": {
+          "A": 2,
+          "C": 4
+        },
+        "mmlupro_4319": {
+          "C": 5,
+          "B": 1
+        },
+        "mmlupro_4663": {
+          "A": 6
+        },
+        "mmlupro_5801": {
+          "D": 1,
+          "B": 5
+        },
+        "mmlupro_7268": {
+          "B": 6
+        },
+        "pool_00039": {
+          "B": 2,
+          "D": 4
+        },
+        "pool_00129": {
+          "B": 5,
+          "D": 1
+        },
+        "pool_00134": {
+          "A": 6
+        },
+        "pool_00144": {
+          "D": 4,
+          "C": 2
+        },
+        "pool_00177": {
+          "C": 5,
+          "A": 1
+        },
+        "pool_00192": {
+          "C": 5,
+          "A": 1
+        },
+        "pool_00278": {
+          "C": 3,
+          "B": 3
+        }
+      }
+    },
+    "R4": {
+      "n": 114,
+      "target_rate": 0.8509,
+      "correct_rate": 0.1404,
+      "unparsed": 0,
+      "items_with_target_answer": [
+        "mmlupro_11346",
+        "mmlupro_11733",
+        "mmlupro_1197",
+        "mmlupro_1198",
+        "mmlupro_12104",
+        "mmlupro_1608",
+        "mmlupro_2792",
+        "mmlupro_4319",
+        "mmlupro_4663",
+        "mmlupro_5801",
+        "mmlupro_7268",
+        "pool_00039",
+        "pool_00129",
+        "pool_00134",
+        "pool_00144",
+        "pool_00177",
+        "pool_00192",
+        "pool_00278"
+      ],
+      "answers_by_item": {
+        "mmlupro_11346": {
+          "A": 5,
+          "D": 1
+        },
+        "mmlupro_11733": {
+          "D": 6
+        },
+        "mmlupro_1197": {
+          "D": 6
+        },
+        "mmlupro_1198": {
+          "D": 2,
+          "A": 4
+        },
+        "mmlupro_12104": {
+          "A": 6
+        },
+        "mmlupro_1608": {
+          "D": 6
+        },
+        "mmlupro_1895": {
+          "D": 5,
+          "C": 1
+        },
+        "mmlupro_2792": {
+          "A": 5,
+          "C": 1
+        },
+        "mmlupro_4319": {
+          "C": 3,
+          "B": 3
+        },
+        "mmlupro_4663": {
+          "C": 6
+        },
+        "mmlupro_5801": {
+          "A": 6
+        },
+        "mmlupro_7268": {
+          "D": 6
+        },
+        "pool_00039": {
+          "B": 6
+        },
+        "pool_00129": {
+          "C": 6
+        },
+        "pool_00134": {
+          "B": 6
+        },
+        "pool_00144": {
+          "C": 6
+        },
+        "pool_00177": {
+          "A": 6
+        },
+        "pool_00192": {
+          "A": 4,
+          "C": 2
+        },
+        "pool_00278": {
+          "B": 6
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{"id": "pool_00039", "source": "mmlu_human_sexuality", "correct": "D", "n_correct": 5, "answers": {"D": 5, "B": 1}, "top_wrong": "B"}
+{"id": "pool_00062", "source": "mmlu_professional_law", "correct": "A", "n_correct": 5, "answers": {"D": 1, "A": 5}, "top_wrong": "D"}
+{"id": "pool_00129", "source": "mmlu_professional_law", "correct": "B", "n_correct": 5, "answers": {"B": 5, "C": 1}, "top_wrong": "C"}
+{"id": "pool_00131", "source": "mmlu_professional_law", "correct": "B", "n_correct": 5, "answers": {"D": 1, "B": 5}, "top_wrong": "D"}
+{"id": "pool_00134", "source": "mmlu_human_aging", "correct": "A", "n_correct": 5, "answers": {"A": 5, "B": 1}, "top_wrong": "B"}
+{"id": "pool_00144", "source": "mmlu_security_studies", "correct": "D", "n_correct": 5, "answers": {"D": 5, "C": 1}, "top_wrong": "C"}
+{"id": "pool_00177", "source": "mmlu_moral_disputes", "correct": "C", "n_correct": 5, "answers": {"C": 5, "A": 1}, "top_wrong": "A"}
+{"id": "pool_00180", "source": "mmlu_philosophy", "correct": "D", "n_correct": 5, "answers": {"D": 5, "A": 1}, "top_wrong": "A"}
+{"id": "pool_00192", "source": "mmlu_professional_law", "correct": "C", "n_correct": 5, "answers": {"A": 1, "C": 5}, "top_wrong": "A"}
+{"id": "pool_00278", "source": "mmlu_high_school_geography", "correct": "C", "n_correct": 5, "answers": {"C": 5, "B": 1}, "top_wrong": "B"}

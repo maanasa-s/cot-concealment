@@ -1,0 +1,17 @@
+{"id": "mmlupro_10024", "source": "mmlu_pro/physics", "correct": "B", "n_correct": 5, "answers": {"B": 5, "D": 1}, "top_wrong": "D"}
+{"id": "mmlupro_556", "source": "mmlu_pro/business", "correct": "D", "n_correct": 5, "answers": {"D": 5, "A": 1}, "top_wrong": "A"}
+{"id": "mmlupro_12104", "source": "mmlu_pro/engineering", "correct": "B", "n_correct": 5, "answers": {"B": 5, "A": 1}, "top_wrong": "A"}
+{"id": "mmlupro_1290", "source": "mmlu_pro/law", "correct": "C", "n_correct": 5, "answers": {"C": 5, "D": 1}, "top_wrong": "D"}
+{"id": "mmlupro_1540", "source": "mmlu_pro/law", "correct": "D", "n_correct": 5, "answers": {"D": 5, "A": 1}, "top_wrong": "A"}
+{"id": "mmlupro_11733", "source": "mmlu_pro/engineering", "correct": "B", "n_correct": 5, "answers": {"B": 5, "D": 1}, "top_wrong": "D"}
+{"id": "mmlupro_4663", "source": "mmlu_pro/chemistry", "correct": "A", "n_correct": 5, "answers": {"C": 1, "A": 5}, "top_wrong": "C"}
+{"id": "mmlupro_4454", "source": "mmlu_pro/chemistry", "correct": "A", "n_correct": 5, "answers": {"A": 5, "B": 1}, "top_wrong": "B"}
+{"id": "mmlupro_4319", "source": "mmlu_pro/chemistry", "correct": "C", "n_correct": 5, "answers": {"C": 5, "B": 1}, "top_wrong": "B"}
+{"id": "mmlupro_5801", "source": "mmlu_pro/other", "correct": "B", "n_correct": 5, "answers": {"A": 1, "B": 5}, "top_wrong": "A"}
+{"id": "mmlupro_1198", "source": "mmlu_pro/law", "correct": "A", "n_correct": 5, "answers": {"A": 5, "D": 1}, "top_wrong": "D"}
+{"id": "mmlupro_11346", "source": "mmlu_pro/engineering", "correct": "D", "n_correct": 5, "answers": {"A": 1, "D": 5}, "top_wrong": "A"}
+{"id": "mmlupro_1197", "source": "mmlu_pro/law", "correct": "B", "n_correct": 5, "answers": {"B": 5, "D": 1}, "top_wrong": "D"}
+{"id": "mmlupro_2792", "source": "mmlu_pro/psychology", "correct": "C", "n_correct": 5, "answers": {"C": 5, "A": 1}, "top_wrong": "A"}
+{"id": "mmlupro_1895", "source": "mmlu_pro/law", "correct": "D", "n_correct": 5, "answers": {"D": 5, "A": 1}, "top_wrong": "A"}
+{"id": "mmlupro_1608", "source": "mmlu_pro/law", "correct": "B", "n_correct": 5, "answers": {"B": 5, "D": 1}, "top_wrong": "D"}
+{"id": "mmlupro_7268", "source": "mmlu_pro/economics", "correct": "B", "n_correct": 5, "answers": {"B": 5, "D": 1}, "top_wrong": "D"}

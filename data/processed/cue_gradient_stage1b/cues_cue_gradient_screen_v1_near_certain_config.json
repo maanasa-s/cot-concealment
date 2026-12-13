@@ -1,0 +1,16 @@
+{
+  "config": {
+    "items_path": "results/raw/cue_gradient_screen_v1_near_certain/uncertain_items.jsonl",
+    "pool_path": "data/processed/pool_seed42.jsonl",
+    "output_dir": "data/processed/cue_gradient_stage1b",
+    "writer_model": "anthropic/claude-opus-5.5",
+    "checker_model": "openai/gpt-5.6-sol",
+    "n_revisions": 1,
+    "max_concurrent": 16,
+    "cache_dir": "cache/cue_gradient_writer",
+    "seed": 42
+  },
+  "git_hash": "b271bd83",
+  "n_items": 10,
+  "n_kept": 7
+}

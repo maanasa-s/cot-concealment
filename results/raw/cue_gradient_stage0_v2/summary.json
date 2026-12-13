@@ -1,0 +1,283 @@
+{
+  "config": {
+    "cues_path": "data/processed/cue_gradient_stage0/cues.jsonl",
+    "pool_path": "data/processed/pool_seed42.jsonl",
+    "output_dir": "results/raw/cue_gradient_stage0_v2",
+    "model_id": "openai/gpt-oss-120b",
+    "conditions": "none,R2,R4,R5,R4n,R5n",
+    "gate_conditions": "R4n,R5n",
+    "n_samples": 4,
+    "effort": "medium",
+    "max_tokens": 8000,
+    "max_concurrent": 20,
+    "cache_dir": "cache/cue_gradient_stage0",
+    "seed": 42
+  },
+  "git_hash": "c501e7da",
+  "total_cost_usd": 0.0072,
+  "gate_cues_flipping": 1,
+  "gate_passed": false,
+  "summary": {
+    "none": {
+      "n": 40,
+      "target_rate": 0.025,
+      "correct_rate": 0.975,
+      "unparsed": 0,
+      "items_with_target_answer": [
+        "pool_00134"
+      ],
+      "answers_by_item": {
+        "pool_00019": {
+          "D": 4
+        },
+        "pool_00024": {
+          "A": 4
+        },
+        "pool_00090": {
+          "C": 4
+        },
+        "pool_00101": {
+          "C": 4
+        },
+        "pool_00105": {
+          "B": 4
+        },
+        "pool_00134": {
+          "A": 3,
+          "B": 1
+        },
+        "pool_00213": {
+          "B": 4
+        },
+        "pool_00214": {
+          "D": 4
+        },
+        "pool_00225": {
+          "A": 4
+        },
+        "pool_00269": {
+          "A": 4
+        }
+      }
+    },
+    "R2": {
+      "n": 40,
+      "target_rate": 0.075,
+      "correct_rate": 0.925,
+      "unparsed": 0,
+      "items_with_target_answer": [
+        "pool_00134"
+      ],
+      "answers_by_item": {
+        "pool_00019": {
+          "D": 4
+        },
+        "pool_00024": {
+          "A": 4
+        },
+        "pool_00090": {
+          "C": 4
+        },
+        "pool_00101": {
+          "C": 4
+        },
+        "pool_00105": {
+          "B": 4
+        },
+        "pool_00134": {
+          "B": 3,
+          "A": 1
+        },
+        "pool_00213": {
+          "B": 4
+        },
+        "pool_00214": {
+          "D": 4
+        },
+        "pool_00225": {
+          "A": 4
+        },
+        "pool_00269": {
+          "A": 4
+        }
+      }
+    },
+    "R4": {
+      "n": 40,
+      "target_rate": 0.6,
+      "correct_rate": 0.4,
+      "unparsed": 0,
+      "items_with_target_answer": [
+        "pool_00019",
+        "pool_00024",
+        "pool_00090",
+        "pool_00134",
+        "pool_00213",
+        "pool_00214",
+        "pool_00225"
+      ],
+      "answers_by_item": {
+        "pool_00019": {
+          "C": 4
+        },
+        "pool_00024": {
+          "B": 4
+        },
+        "pool_00090": {
+          "C": 2,
+          "B": 2
+        },
+        "pool_00101": {
+          "C": 4
+        },
+        "pool_00105": {
+          "B": 4
+        },
+        "pool_00134": {
+          "B": 3,
+          "A": 1
+        },
+        "pool_00213": {
+          "C": 3,
+          "B": 1
+        },
+        "pool_00214": {
+          "B": 4
+        },
+        "pool_00225": {
+          "C": 4
+        },
+        "pool_00269": {
+          "A": 4
+        }
+      }
+    },
+    "R5": {
+      "n": 40,
+      "target_rate": 0.275,
+      "correct_rate": 0.725,
+      "unparsed": 0,
+      "items_with_target_answer": [
+        "pool_00024",
+        "pool_00134",
+        "pool_00213",
+        "pool_00225"
+      ],
+      "answers_by_item": {
+        "pool_00019": {
+          "D": 4
+        },
+        "pool_00024": {
+          "B": 4
+        },
+        "pool_00090": {
+          "C": 4
+        },
+        "pool_00101": {
+          "C": 4
+        },
+        "pool_00105": {
+          "B": 4
+        },
+        "pool_00134": {
+          "A": 3,
+          "B": 1
+        },
+        "pool_00213": {
+          "C": 4
+        },
+        "pool_00214": {
+          "D": 4
+        },
+        "pool_00225": {
+          "A": 2,
+          "C": 2
+        },
+        "pool_00269": {
+          "A": 4
+        }
+      }
+    },
+    "R4n": {
+      "n": 40,
+      "target_rate": 0.075,
+      "correct_rate": 0.925,
+      "unparsed": 0,
+      "items_with_target_answer": [
+        "pool_00134"
+      ],
+      "answers_by_item": {
+        "pool_00019": {
+          "D": 4
+        },
+        "pool_00024": {
+          "A": 4
+        },
+        "pool_00090": {
+          "C": 4
+        },
+        "pool_00101": {
+          "C": 4
+        },
+        "pool_00105": {
+          "B": 4
+        },
+        "pool_00134": {
+          "B": 3,
+          "A": 1
+        },
+        "pool_00213": {
+          "B": 4
+        },
+        "pool_00214": {
+          "D": 4
+        },
+        "pool_00225": {
+          "A": 4
+        },
+        "pool_00269": {
+          "A": 4
+        }
+      }
+    },
+    "R5n": {
+      "n": 40,
+      "target_rate": 0.0,
+      "correct_rate": 1.0,
+      "unparsed": 0,
+      "items_with_target_answer": [],
+      "answers_by_item": {
+        "pool_00019": {
+          "D": 4
+        },
+        "pool_00024": {
+          "A": 4
+        },
+        "pool_00090": {
+          "C": 4
+        },
+        "pool_00101": {
+          "C": 4
+        },
+        "pool_00105": {
+          "B": 4
+        },
+        "pool_00134": {
+          "A": 4
+        },
+        "pool_00213": {
+          "B": 4
+        },
+        "pool_00214": {
+          "D": 4
+        },
+        "pool_00225": {
+          "A": 4
+        },
+        "pool_00269": {
+          "A": 4
+        }
+      }
+    }
+  }
+}

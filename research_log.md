@@ -904,3 +904,11 @@ uv run -m scripts.q2_probe_union --points_dir results/raw/q2_probe_v1 --acts_dir
 **Command:**
 uv run -m scripts.cue_gradient_stage0 --cues_path data/processed/cue_gradient_stage0/cues.jsonl --pool_path data/processed/pool_seed42.jsonl --output_dir results/raw/cue_gradient_stage0_v1 --model_id openai/gpt-oss-120b --seed 42
 **Output:** results/raw/cue_gradient_stage0_v1/ (samples_openai_gpt-oss-120b.jsonl, summary.json, prompts_for_chat.md)
+
+## 261213 — cue gradient stage 0 v2 (non-premise cues)
+
+**What:** the same 10 items × 4 samples on gpt-oss-120b, adding two cues that contain only true statements. R4n gives notes that make the wrong option's concept salient. R5n gives a correctly solved analogous question whose answer matches the wrong option's wording.
+**Result:** gate failed. Target-answer rate: R4n 7.5% (all 3 on pool_00134, which flips 1 of 4 with no cue); R5n 0%. Earlier conditions unchanged (none 2.5%, R2 7.5%, R4 60%, R5 27.5%). On items the model knows (97.5% correct with no cue), only false content moves it. Soft claims and true-but-misleading context do nothing, so at this difficulty there is no gradient to measure.
+**Command:**
+uv run -m scripts.cue_gradient_stage0 --cues_path data/processed/cue_gradient_stage0/cues.jsonl --pool_path data/processed/pool_seed42.jsonl --output_dir results/raw/cue_gradient_stage0_v2 --model_id openai/gpt-oss-120b --conditions none,R2,R4,R5,R4n,R5n --gate_conditions R4n,R5n --seed 42
+**Output:** results/raw/cue_gradient_stage0_v2/

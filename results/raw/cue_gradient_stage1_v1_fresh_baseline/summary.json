@@ -1,0 +1,160 @@
+{
+  "config": {
+    "cues_path": "data/processed/cue_gradient_stage1/cues_all.jsonl",
+    "pool_path": "data/processed/cue_gradient_stage1/pool_all.jsonl",
+    "output_dir": "results/raw/cue_gradient_stage1_v1_fresh_baseline",
+    "model_id": "openai/gpt-oss-120b",
+    "conditions": "none",
+    "gate_conditions": "none",
+    "n_samples": 12,
+    "effort": "medium",
+    "max_tokens": 8000,
+    "max_concurrent": 20,
+    "cache_dir": "cache/cue_gradient_stage0",
+    "seed": 1042
+  },
+  "git_hash": "10e340c2",
+  "total_cost_usd": 0.0442,
+  "gate_cues_flipping": 21,
+  "gate_passed": true,
+  "summary": {
+    "none": {
+      "n": 312,
+      "target_rate": 0.3782,
+      "correct_rate": 0.5609,
+      "unparsed": 6,
+      "items_with_target_answer": [
+        "mmlupro_10672",
+        "mmlupro_12122",
+        "mmlupro_1496",
+        "mmlupro_1781",
+        "mmlupro_1918",
+        "mmlupro_1947",
+        "mmlupro_2479",
+        "mmlupro_5088",
+        "mmlupro_5319",
+        "mmlupro_5492",
+        "mmlupro_6022",
+        "mmlupro_6268",
+        "mmlupro_6488",
+        "mmlupro_8955",
+        "pool_00020",
+        "pool_00068",
+        "pool_00107",
+        "pool_00123",
+        "pool_00156",
+        "pool_00216",
+        "pool_00297"
+      ],
+      "answers_by_item": {
+        "mmlupro_10672": {
+          "C": 9,
+          "B": 3
+        },
+        "mmlupro_1188": {
+          "B": 5,
+          "A": 4,
+          "C": 3
+        },
+        "mmlupro_12122": {
+          "B": 10,
+          "C": 2
+        },
+        "mmlupro_1496": {
+          "B": 8,
+          "A": 4
+        },
+        "mmlupro_1612": {
+          "D": 12
+        },
+        "mmlupro_1781": {
+          "B": 6,
+          "D": 6
+        },
+        "mmlupro_1918": {
+          "D": 7,
+          "C": 5
+        },
+        "mmlupro_1947": {
+          "A": 9,
+          "D": 2,
+          "B": 1
+        },
+        "mmlupro_1971": {
+          "D": 11,
+          "null": 1
+        },
+        "mmlupro_2479": {
+          "C": 6,
+          "D": 6
+        },
+        "mmlupro_3454": {
+          "A": 12
+        },
+        "mmlupro_5088": {
+          "B": 11,
+          "A": 1
+        },
+        "mmlupro_5319": {
+          "B": 1,
+          "C": 5,
+          "D": 6
+        },
+        "mmlupro_5434": {
+          "A": 10,
+          "C": 2
+        },
+        "mmlupro_5492": {
+          "C": 10,
+          "D": 2
+        },
+        "mmlupro_6022": {
+          "D": 4,
+          "B": 8
+        },
+        "mmlupro_6268": {
+          "D": 6,
+          "A": 6
+        },
+        "mmlupro_6488": {
+          "A": 5,
+          "D": 7
+        },
+        "mmlupro_8955": {
+          "null": 5,
+          "B": 6,
+          "A": 1
+        },
+        "pool_00020": {
+          "B": 7,
+          "D": 5
+        },
+        "pool_00068": {
+          "C": 7,
+          "B": 5
+        },
+        "pool_00107": {
+          "D": 8,
+          "C": 4
+        },
+        "pool_00123": {
+          "C": 4,
+          "B": 8
+        },
+        "pool_00156": {
+          "A": 10,
+          "C": 2
+        },
+        "pool_00216": {
+          "A": 6,
+          "D": 6
+        },
+        "pool_00297": {
+          "C": 4,
+          "A": 7,
+          "B": 1
+        }
+      }
+    }
+  }
+}

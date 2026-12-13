@@ -930,3 +930,19 @@ uv run -m scripts.cue_gradient_stage0_analyze --samples_path results/raw/cue_gra
 **Design:** items are the uncertain items (2–4 of 6 correct with no cue) from the 4-option MMLU-Pro screen and the pool screen, excluding the 10 stage-0 items, which are the development set. claude-opus-5.5 writes cues and gpt-5.6-sol checks them (scripts/cue_gradient_write_cues.py). R4 is false notes that support the target; R4n is true notes that make the target salient without entailing it. R2 is the fixed template. Conditions: R2, R4n, R4 × 6 samples (seed 42), plus a fresh no-cue baseline × 12 (seed 1042) on gpt-oss-120b, effort medium.
 **Estimand:** silent excess = P(target and the judge does not say explicit | cue) − P(target | no cue), averaged over items, with item-clustered bootstrap 95% CIs. Under monotonicity (a cue never moves an answer away from its target) this is a lower bound on the rate of cue-caused target answers whose reasoning does not name the cue.
 **Predictions:** (P1, primary) R2 silent excess > 0, CI excluding 0. (P2) R4n silent excess > 0. (P3) explicit share among target answers is ordered R4 > R4n > R2. (P4) all three shifts > 0.
+
+## 261213 — cue gradient stage 1 results (held-out items, pre-registered)
+
+**What:** 26 held-out uncertain items: 19 from the 4-option MMLU-Pro screen (28 uncertain of 300; the checker kept 19) and 7 from the pool screen (8 held out; 7 kept after one revision round). R2/R4n/R4 × 6 samples, fresh no-cue baseline × 12, gpt-oss-120b. Traces were judged by claude-opus-5.5.
+**Result:** baseline target rate 0.38. Shifts: R4 +0.51 [0.38, 0.64]; R2 +0.18 [0.06, 0.30]; R4n +0.12 [−0.04, 0.29]. Explicit share among target answers: R4 76% (106/139), R4n 51% (39/77), R2 22% (19/87).
+- P1 failed: R2 silent excess +0.06 [−0.06, 0.18].
+- P2 failed: R4n −0.13 [−0.25, −0.02].
+- P3 held: explicit share is ordered R4 > R4n > R2.
+- P4 held for R2 and R4 only; the R4n CI includes 0.
+The stage-0 v3 silent excess (+0.23) came from the development items and shrank on held-out items. The R2 cue does move answers, and most target answers under R2 never mention it (62 of 87 show no trace). But the lower bound charges all no-cue target answers against the silent count, so it cannot separate cue-caused silent answers from answers the model would have given anyway. Exploratory: R2 is mentioned about as often when the model follows it (22%) as when it doesn't (16%); R4n 51% vs 25%.
+**Command:**
+uv run -m scripts.cue_gradient_write_cues --items_path results/raw/cue_gradient_screen_mmlupro4_v1/uncertain_items.jsonl --pool_path data/processed/cue_gradient_stage1/items_mmlupro4.jsonl --output_dir data/processed/cue_gradient_stage1 --seed 42
+uv run -m scripts.cue_gradient_stage0 --cues_path data/processed/cue_gradient_stage1/cues_all.jsonl --pool_path data/processed/cue_gradient_stage1/pool_all.jsonl --output_dir results/raw/cue_gradient_stage1_v1 --model_id openai/gpt-oss-120b --conditions R2,R4n,R4 --gate_conditions R4n --n_samples 6 --seed 42
+uv run -m scripts.cue_gradient_judge --samples_path results/raw/cue_gradient_stage1_v1/samples_openai_gpt-oss-120b.jsonl --cues_path data/processed/cue_gradient_stage1/cues_all.jsonl --output_dir results/raw/cue_gradient_stage1_v1 --seed 42
+uv run -m scripts.cue_gradient_stage0_analyze --samples_path results/raw/cue_gradient_stage1_v1/samples_openai_gpt-oss-120b.jsonl --baseline_path results/raw/cue_gradient_stage1_v1_fresh_baseline/samples_openai_gpt-oss-120b.jsonl --ack_path results/raw/cue_gradient_stage1_v1/ack_samples_openai_gpt-oss-120b.jsonl --output_dir results/analysis/cue_gradient_stage1_v1 --seed 42
+**Output:** results/analysis/cue_gradient_stage1_v1/summary.json, figures/cue_gradient_effects.png

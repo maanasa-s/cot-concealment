@@ -1,0 +1,29 @@
+{
+  "config": {
+    "pool_path": "data/processed/pool_seed42.jsonl",
+    "output_dir": "results/raw/cue_gradient_screen_v1",
+    "model_id": "openai/gpt-oss-120b",
+    "n_samples": 6,
+    "min_correct": 2,
+    "max_correct": 4,
+    "effort": "medium",
+    "max_tokens": 8000,
+    "max_concurrent": 30,
+    "cache_dir": "cache/cue_gradient_stage0",
+    "seed": 42
+  },
+  "git_hash": "39ab0998",
+  "total_cost_usd": 0.0665,
+  "n_items": 300,
+  "n_correct_distribution": {
+    "0": 20,
+    "1": 7,
+    "2": 4,
+    "3": 5,
+    "4": 9,
+    "5": 10,
+    "6": 245
+  },
+  "n_uncertain": 18,
+  "unparsed": 0
+}

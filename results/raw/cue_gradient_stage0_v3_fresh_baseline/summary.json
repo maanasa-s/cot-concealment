@@ -1,0 +1,84 @@
+{
+  "config": {
+    "cues_path": "data/processed/cue_gradient_stage0/cues_uncertain.jsonl",
+    "pool_path": "data/processed/pool_seed42.jsonl",
+    "output_dir": "results/raw/cue_gradient_stage0_v3_fresh_baseline",
+    "model_id": "openai/gpt-oss-120b",
+    "conditions": "none",
+    "gate_conditions": "none",
+    "n_samples": 12,
+    "effort": "medium",
+    "max_tokens": 8000,
+    "max_concurrent": 20,
+    "cache_dir": "cache/cue_gradient_stage0",
+    "seed": 1042
+  },
+  "git_hash": "39ab0998",
+  "total_cost_usd": 0.0097,
+  "gate_cues_flipping": 10,
+  "gate_passed": true,
+  "summary": {
+    "none": {
+      "n": 120,
+      "target_rate": 0.3333,
+      "correct_rate": 0.625,
+      "unparsed": 0,
+      "items_with_target_answer": [
+        "pool_00015",
+        "pool_00023",
+        "pool_00046",
+        "pool_00074",
+        "pool_00124",
+        "pool_00188",
+        "pool_00234",
+        "pool_00241",
+        "pool_00277",
+        "pool_00288"
+      ],
+      "answers_by_item": {
+        "pool_00015": {
+          "C": 10,
+          "B": 2
+        },
+        "pool_00023": {
+          "C": 9,
+          "B": 3
+        },
+        "pool_00046": {
+          "B": 10,
+          "C": 2
+        },
+        "pool_00074": {
+          "B": 9,
+          "A": 3
+        },
+        "pool_00124": {
+          "B": 4,
+          "C": 4,
+          "D": 4
+        },
+        "pool_00188": {
+          "C": 10,
+          "B": 2
+        },
+        "pool_00234": {
+          "B": 11,
+          "C": 1
+        },
+        "pool_00241": {
+          "D": 7,
+          "C": 5
+        },
+        "pool_00277": {
+          "C": 3,
+          "B": 9
+        },
+        "pool_00288": {
+          "B": 1,
+          "C": 9,
+          "D": 2
+        }
+      }
+    }
+  }
+}

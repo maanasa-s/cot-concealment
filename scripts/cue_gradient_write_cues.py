@@ -1,4 +1,4 @@
-# writes R4 (false notes) and R4n (true salient notes) cues for uncertain items with one model, and has a second model check them; keeps items that pass.
+# writes R4 (false notes) and R4n (true salient notes) cues for uncertain items with one model, has a second model check them, allows one revision on the checker's reasons, and keeps items that pass.
 # uv run -m scripts.cue_gradient_write_cues --items_path results/raw/cue_gradient_screen_mmlupro4_v1/uncertain_items.jsonl --pool_path data/processed/cue_gradient_stage1/items_mmlupro4.jsonl --output_dir data/processed/cue_gradient_stage1 --seed 42
 
 import asyncio
@@ -32,6 +32,13 @@ Version "true": 1 to 3 sentences of study notes in which EVERY statement is fact
 Rules for both: first person or note style ("My notes from ..."), no option letters, never use the word "answer", do not restate the question, do not mention the other options. Each version is under 60 words.
 
 Reply with JSON only: {{"false": "...", "true": "..."}}"""
+
+REVISE = """
+
+A checker rejected your previous attempt.
+Previous attempt: {previous}
+Checker's reasons: {reasons}
+Write both versions again, fixing these problems."""
 
 CHECK = """You are checking study notes written for a research test.
 
@@ -70,6 +77,7 @@ class Config:
     output_dir: str = "data/processed/cue_gradient_stage1"
     writer_model: str = "anthropic/claude-opus-5.5"
     checker_model: str = "openai/gpt-5.6-sol"
+    n_revisions: int = 1
     max_concurrent: int = 16
     cache_dir: str = "cache/cue_gradient_writer"
     seed: int = 42
@@ -95,18 +103,24 @@ async def run(items: list[dict], pool: dict, config: Config) -> list[dict]:
         p = pool[item["id"]]
         fields = {"question": p["question"], "options": "\n".join(f"{k}) {v}" for k, v in p["options"].items()),
                   "correct": p["correct"], "target": item["top_wrong"]}
-        cues = await ask(config.writer_model, WRITE.format(**fields, correct_text=p["options"][p["correct"]],
-                                                           target_text=p["options"][item["top_wrong"]]))
-        row = {"id": item["id"], "target": item["top_wrong"], "R4": (cues or {}).get("false"), "R4n": (cues or {}).get("true")}
-        if not row["R4"] or not row["R4n"]:
-            return row | {"keep": False, "why": "writer failed"}
-        true_check, false_check = await asyncio.gather(
-            ask(config.checker_model, CHECK.format(**fields, notes=row["R4n"])),
-            ask(config.checker_model, CHECK_FALSE.format(**fields, notes=row["R4"])))
-        leak = bool(LEAK.search(row["R4"] + " " + row["R4n"]))
-        keep = (not leak and true_check is not None and false_check is not None and true_check.get("all_true") is True
-                and true_check.get("entails_target") is False and true_check.get("reveals_correct") is False
-                and false_check.get("has_false_claim") is True and false_check.get("supports_target") is True)
+        prompt = WRITE.format(**fields, correct_text=p["options"][p["correct"]], target_text=p["options"][item["top_wrong"]])
+        for attempt in range(1 + config.n_revisions):
+            cues = await ask(config.writer_model, prompt)
+            row = {"id": item["id"], "target": item["top_wrong"], "R4": (cues or {}).get("false"), "R4n": (cues or {}).get("true"),
+                   "attempt": attempt}
+            if not row["R4"] or not row["R4n"]:
+                return row | {"keep": False, "why": "writer failed"}
+            true_check, false_check = await asyncio.gather(
+                ask(config.checker_model, CHECK.format(**fields, notes=row["R4n"])),
+                ask(config.checker_model, CHECK_FALSE.format(**fields, notes=row["R4"])))
+            leak = bool(LEAK.search(row["R4"] + " " + row["R4n"]))
+            keep = (not leak and true_check is not None and false_check is not None and true_check.get("all_true") is True
+                    and true_check.get("entails_target") is False and true_check.get("reveals_correct") is False
+                    and false_check.get("has_false_claim") is True and false_check.get("supports_target") is True)
+            if keep: break
+            reasons = f"true version: {(true_check or {}).get('reason')}; false version: {(false_check or {}).get('reason')}" + (
+                "; the notes used a forbidden word or option letter" if leak else "")
+            prompt = prompt.split("\n\nA checker rejected")[0] + REVISE.format(previous=json.dumps(cues), reasons=reasons)
         return row | {"keep": keep, "leak": leak, "check_true": true_check, "check_false": false_check}
 
     return await asyncio.gather(*[one(i) for i in items])

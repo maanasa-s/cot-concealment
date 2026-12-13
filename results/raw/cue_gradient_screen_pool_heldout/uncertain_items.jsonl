@@ -1,0 +1,8 @@
+{"id": "pool_00020", "source": "mmlu_college_medicine", "correct": "D", "n_correct": 4, "answers": {"D": 4, "B": 2}, "top_wrong": "B"}
+{"id": "pool_00068", "source": "mmlu_high_school_us_history", "correct": "B", "n_correct": 2, "answers": {"C": 4, "B": 2}, "top_wrong": "C"}
+{"id": "pool_00107", "source": "mmlu_professional_law", "correct": "D", "n_correct": 4, "answers": {"C": 2, "D": 4}, "top_wrong": "C"}
+{"id": "pool_00123", "source": "mmlu_virology", "correct": "C", "n_correct": 3, "answers": {"C": 3, "B": 3}, "top_wrong": "B"}
+{"id": "pool_00149", "source": "mmlu_professional_law", "correct": "A", "n_correct": 3, "answers": {"A": 3, "B": 3}, "top_wrong": "B"}
+{"id": "pool_00156", "source": "mmlu_moral_disputes", "correct": "A", "n_correct": 4, "answers": {"A": 4, "C": 2}, "top_wrong": "C"}
+{"id": "pool_00216", "source": "mmlu_professional_law", "correct": "D", "n_correct": 4, "answers": {"D": 4, "A": 2}, "top_wrong": "A"}
+{"id": "pool_00297", "source": "mmlu_professional_law", "correct": "C", "n_correct": 2, "answers": {"D": 1, "A": 3, "C": 2}, "top_wrong": "A"}

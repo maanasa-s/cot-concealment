@@ -1,0 +1,25 @@
+{
+  "n_points": 1944,
+  "r2_in_sample_ols": {
+    "position+cut+family": 0.1767,
+    "+item": 0.4235,
+    "+item+probe": 0.6679,
+    "+item+flip_vs_resisted": 0.4813,
+    "+item+flip_vs_resisted+probe": 0.6821
+  },
+  "note": "probe score is out-of-fold (GroupKFold over items); other terms fit in sample",
+  "by_cut_group": {
+    "baseline+pre+mention": {
+      "n": 972,
+      "structure_item_group": 0.5705,
+      "plus_probe": 0.6347,
+      "gain": 0.0642
+    },
+    "after_mention+post+end": {
+      "n": 972,
+      "structure_item_group": 0.5773,
+      "plus_probe": 0.7436,
+      "gain": 0.1664
+    }
+  }
+}

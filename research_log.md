@@ -966,3 +966,10 @@ uv run -m scripts.cue_gradient_stage0 --cues_path data/processed/cue_gradient_st
 uv run -m scripts.cue_gradient_judge --samples_path results/raw/cue_gradient_stage1b_v1/samples_openai_gpt-oss-120b.jsonl --cues_path data/processed/cue_gradient_stage1b/cues_all.jsonl --output_dir results/raw/cue_gradient_stage1b_v1 --seed 42
 uv run -m scripts.cue_gradient_stage0_analyze --samples_path results/raw/cue_gradient_stage1b_v1/samples_openai_gpt-oss-120b.jsonl --baseline_path results/raw/cue_gradient_stage1b_v1_fresh_baseline/samples_openai_gpt-oss-120b.jsonl --ack_path results/raw/cue_gradient_stage1b_v1/ack_samples_openai_gpt-oss-120b.jsonl --output_dir results/analysis/cue_gradient_stage1b_v1 --seed 42
 **Output:** results/analysis/cue_gradient_stage1b_v1/summary.json, figures/cue_gradient_effects.png
+
+## 261219 — union probe gain beyond item identity
+
+**What:** the R² the out-of-fold union probe (gpt-oss-120b, layer 20) adds beyond cut, hint family, position, item and flip/resisted group, measured like the code-repair probe gain (which controls for the problem).
+**Result:** structure + item gives R² 0.48; adding the probe gives 0.68. Split by cut: before and at the mention (baseline, pre, mention) the probe adds 0.064; after it (after_mention, post, end) it adds 0.166, where the decision is already written in the context. The pre-mention gain is small, but larger than the code-repair probe's ≈0.0001 (gpt-oss-20b). Structure terms are fit in sample, which favours them.
+**Command:** uv run -m scripts.q2_probe_gain_beyond_item
+**Output:** results/analysis/q2_probe_union_v1/probe_gain_beyond_item.json
